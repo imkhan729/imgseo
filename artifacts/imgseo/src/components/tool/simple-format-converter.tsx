@@ -4,6 +4,7 @@ import JSZip from "jszip";
 import { Slider } from "@/components/ui/slider";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { trackDownload, trackToolUsed } from "@/lib/analytics";
 
 export type OutputFormat = "image/webp" | "image/jpeg" | "image/png";
 
@@ -244,6 +245,7 @@ export const SimpleFormatConverter = forwardRef<SimpleFormatConverterRef, Simple
   };
 
   const processConversion = async (idsToConvert: string[]) => {
+    trackToolUsed("format_converter", idsToConvert.length);
     if (!idsToConvert.length) return;
 
     setImages(current => current.map(img => 
@@ -297,6 +299,7 @@ export const SimpleFormatConverter = forwardRef<SimpleFormatConverterRef, Simple
   };
 
   const downloadOne = (image: ConvertedImage) => {
+    trackDownload("format_converter", 1);
     if (!image.convertedUrl || !image.convertedBlob) return;
     const link = document.createElement("a");
     link.href = image.convertedUrl;
@@ -305,6 +308,7 @@ export const SimpleFormatConverter = forwardRef<SimpleFormatConverterRef, Simple
   };
 
   const downloadAllZip = async () => {
+    trackDownload("format_converter");
     if (!doneImages.length) return;
     setIsZipping(true);
     try {

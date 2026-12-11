@@ -20,7 +20,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mb-5">
-              The sharpest free image SEO tool for local businesses. Compress, convert, geo-tag, and optimize — entirely in your browser.
+              Free image tools for web publishing: convert to WebP, compress to an exact size, check and rename — entirely in your browser.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-400">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -34,7 +34,10 @@ export function Footer() {
               {[
                 { href: "/#tool", label: "Image Optimizer" },
                 { href: toolPageConfigs["webp-converter"].path, label: "WebP Converter" },
-                { href: toolPageConfigs["geo-tagger"].path, label: "Geo Tagger" },
+                { href: "/image-seo-checker", label: "Image SEO Checker" },
+                { href: "/seo-image-renamer", label: "SEO Image Renamer" },
+                { href: "/compress-image-to-100kb", label: "Compress to 100KB" },
+                { href: "/webp-to-jpg", label: "WebP to JPG" },
                 { href: toolPageConfigs["online-image-compressor"].path, label: "Image Compressor" },
                 { href: "/#features", label: "Features" },
                 { href: "/#how-it-works", label: "How It Works" },
@@ -63,36 +66,19 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-
-            <h4 className="text-sm font-bold mt-8 mb-4">Resources</h4>
-            <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="https://freegeotagger.com/gps-finder"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors"
-                >
-                  free gps finder
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://freegeotagger.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-foreground transition-colors"
-                >
-                  free geo tagger
-                </a>
-              </li>
-            </ul>
+            <p className="mt-8 text-sm text-muted-foreground">
+              Need photo GPS metadata? Our sister site{" "}
+              <a href="https://freegeotagger.com/" className="font-semibold hover:text-foreground">FreeGeoTagger</a>{" "}
+              handles geotagging in the browser.
+            </p>
           </div>
         </div>
 
         <div className="border-t pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>&copy; {year} IMGSEO. All rights reserved.</p>
           <div className="flex items-center gap-5">
+            <a href="/about" className="hover:text-foreground transition-colors">About</a>
+            <a href="/contact" className="hover:text-foreground transition-colors">Contact</a>
             <a href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</a>
             <a href="/terms" className="hover:text-foreground transition-colors">Terms of Service</a>
           </div>

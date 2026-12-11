@@ -123,25 +123,20 @@ export function SeoHead({ title, description, path = "/", noindex = false, schem
 
     const origin = typeof window !== "undefined" ? window.location.origin : "https://imageseo.cc";
     
-    // Inject hreflangs for all supported languages
-    for (const lang of supportedLanguages) {
-      const eqPath = getEquivalentPath(path, lang.code);
-      const hreflangLink = document.createElement("link");
-      hreflangLink.setAttribute("rel", "alternate");
-      hreflangLink.setAttribute("hreflang", lang.code);
-      hreflangLink.setAttribute("href", `${origin}${eqPath === "/" ? "/" : eqPath}`);
-      document.head.appendChild(hreflangLink);
+    // Language versions are noindex (machine-translated, kept reachable only),
+    // so no hreflang cluster is declared. English pages self-reference only.
+    const isLocalePath = /^\/(es|pt|ar|id|hi)(\/|$)/.test(path);
+    if (!isLocalePath) {
+      for (const code of ["en", "x-default"]) {
+        const link = document.createElement("link");
+        link.setAttribute("rel", "alternate");
+        link.setAttribute("hreflang", code);
+        link.setAttribute("href", `${origin}${path === "/" ? "/" : path}`);
+        document.head.appendChild(link);
+      }
     }
 
-    // x-default hreflang pointing to default English version
-    const defaultPath = getEquivalentPath(path, "en");
-    const xDefaultLink = document.createElement("link");
-    xDefaultLink.setAttribute("rel", "alternate");
-    xDefaultLink.setAttribute("hreflang", "x-default");
-    xDefaultLink.setAttribute("href", `${origin}${defaultPath === "/" ? "/" : defaultPath}`);
-    document.head.appendChild(xDefaultLink);
-
-    if (noindex) {
+    if (noindex || /^\/(es|pt|ar|id|hi)(\/|$)/.test(path)) {
       upsertMeta(
         'meta[name="robots"]',
         () => {
@@ -150,7 +145,7 @@ export function SeoHead({ title, description, path = "/", noindex = false, schem
           document.head.appendChild(meta);
           return meta;
         },
-        "noindex, nofollow"
+        "noindex, follow"
       );
     } else if (robotsMeta) {
       robotsMeta.remove();

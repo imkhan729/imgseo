@@ -28,6 +28,7 @@ function renderBlogPostHtml(post) {
   let html = `<article class="max-w-4xl mx-auto px-4 py-8">`;
   html += `<h1>${escapeHtml(post.title)}</h1>`;
   html += `<p class="lead">${escapeHtml(post.excerpt)}</p>`;
+  if (post.image) html += `<p><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" width="1200" height="675" loading="lazy" /></p>`;
   
   if (post.keyTakeaways && post.keyTakeaways.length > 0) {
     html += `<section class="key-takeaways"><h2>Key Takeaways & Executive Summary</h2><ul>`;
@@ -2288,12 +2289,292 @@ for (const post of blogPosts) {
   };
 }
 
+// ─── 2026-12-11 fix package: positioning, claims, new pages ───
+const TODAY = "2026-12-11";
+const NEXT_LINKS = [
+  ["/image-seo-checker", "Image SEO Checker"],
+  ["/free-webp-converter", "WebP Converter"],
+  ["/free-online-image-compressor", "Image Compressor"],
+  ["/compress-image-to-100kb", "Compress to 100KB"],
+  ["/seo-image-renamer", "SEO Image Renamer"],
+  ["/image-resizer", "Image Resizer"],
+  ["/image-seo", "Image SEO Checklist"],
+];
+function faqHtml(faqs) {
+  return `<section><h2>Frequently Asked Questions</h2><dl>${faqs.map(f => `<dt><strong>${escapeHtml(f.q)}</strong></dt><dd>${escapeHtml(f.a)}</dd>`).join("")}</dl></section>`;
+}
+function toolBody({ h1, answer, how, sections, faqs, current }) {
+  const next = NEXT_LINKS.filter(([href]) => href !== current)
+    .map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("");
+  return `<main><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(answer)}</p>
+  <section><h2>How it works</h2><ol>${how.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+  <p>Processing runs in your browser with the Canvas API. Image files are not uploaded to our servers, there is no account, and downloads are created on your device. Large batches depend on your device memory, so work in smaller groups if your browser slows down.</p></section>
+  ${sections.map(([h, p]) => `<section><h2>${escapeHtml(h)}</h2><p>${p}</p></section>`).join("")}
+  ${faqHtml(faqs)}
+  <section><h2>Next step</h2><ul>${next}</ul></section></main>`;
+}
+const stdFaqs = (tool) => [
+  { q: `Is the ${tool} free?`, a: "Yes. There is no account and no daily cap. Very large batches depend on your device memory because processing happens locally." },
+  { q: "Are my images uploaded to a server?", a: "No. The tool runs in your browser and downloads are created on your device. We use Google Analytics only with your consent to count tool use; filenames and image contents are not sent." },
+  { q: "Will this guarantee better Google rankings?", a: "No tool can guarantee rankings. Lighter, right-sized, well-described images help page speed and help search engines understand your content." },
+];
+
+function definePage(route, { title, description, h1, answer, how, sections, faqs, schemaType = "WebApplication" }) {
+  pages[route] = { title, description, schemaType, lang: "en", faqs, lastmod: TODAY,
+    body: toolBody({ h1, answer, how, sections, faqs, current: route }) };
+}
+
+definePage("/", {
+  title: "Free WebP Converter & Image Compressor | IMGSEO",
+  description: "Convert images to WebP, compress to an exact KB size, check filenames and rename files for SEO — free in your browser, with no uploads and no signup.",
+  h1: "Free WebP Converter & Image Compressor for Websites",
+  answer: "IMGSEO prepares images for publishing: convert JPG and PNG to WebP, compress to an exact KB limit, audit filenames and file weight, rename files descriptively, and resize to the slot you are filling. Everything runs in your browser.",
+  how: ["Drop your images into the optimizer above.", "Choose format, quality, dimensions and filename settings.", "Preview the measured output size, then download individually or as a ZIP."],
+  sections: [
+    ["Why image preparation matters", "Images are usually the heaviest part of a web page. Right-sizing dimensions, choosing WebP for photos, and compressing with a preview keeps pages fast on mobile without guessing. Descriptive filenames and honest alt text help search engines and screen readers understand what each image shows."],
+    ["What IMGSEO does not claim", "WebP is not a ranking factor by itself, and embedding GPS coordinates in EXIF data is not a confirmed Google ranking signal. Smaller files can help Largest Contentful Paint; relevant content and good alt text do the rest. For photo location metadata, our sister site <a href=\"https://freegeotagger.com/\">FreeGeoTagger</a> handles geotagging."],
+    ["A simple workflow", "Check the file with the <a href=\"/image-seo-checker\">image SEO checker</a>, rename it with the <a href=\"/seo-image-renamer\">renamer</a>, resize to the layout slot, convert to WebP, and compress to a sensible weight. Each step is a separate free tool so you can use only what you need."],
+  ],
+  faqs: stdFaqs("IMGSEO optimizer"),
+});
+definePage("/free-webp-converter", {
+  title: "WebP Converter — JPG & PNG to WebP Free | IMGSEO",
+  description: "Convert JPG and PNG images to WebP in bulk in your browser, with quality control and ZIP download. Free WebP converter, no uploads, no signup.",
+  h1: "Free WebP Converter Online",
+  answer: "Convert JPG and PNG images to WebP directly in your browser. WebP is usually smaller than JPG or PNG at similar quality and works in all modern browsers, which makes it a good default for website photos.",
+  how: ["Drop JPG or PNG images.", "Set quality — around 80 is a sensible start for photos; preview the result.", "Download WebP files individually or as a ZIP."],
+  sections: [
+    ["WebP, JPG or PNG?", "Use WebP for website photos and graphics. Keep PNG when you need lossless transparency for editing, and JPG when a platform requires it, such as Google Business Profile photos. Savings vary by image, so compare the measured output size rather than trusting a fixed percentage."],
+    ["Transparency", "WebP supports alpha transparency, so PNG logos and cut-outs keep their transparent background. For a PNG master you plan to edit again, keep the original file as well."],
+  ],
+  faqs: [...stdFaqs("WebP converter"), { q: "Does WebP help SEO?", a: "WebP itself is not a ranking factor. Smaller files can improve page speed and Largest Contentful Paint. See our guide: /blog/does-webp-help-seo." }],
+});
+definePage("/jpg-to-webp", {
+  title: "JPG to WebP Converter — Bulk, No Upload | IMGSEO",
+  description: "Convert JPG photos to WebP in bulk in your browser with quality control and ZIP download. Free JPG to WebP converter for faster website images.",
+  h1: "JPG to WebP Converter",
+  answer: "Convert JPG photos to WebP for lighter website pages. Lossy WebP at around quality 80 is a good starting point for photographs; preview each result and keep the JPG original as your master.",
+  how: ["Drop JPG photos.", "Adjust quality and check the measured size.", "Download WebP files or a ZIP."],
+  sections: [["When to keep JPG", "Keep JPG for platforms that require it, for print workflows, and as your editable master. Publish WebP on the web where browsers support it, which is effectively everywhere modern."]],
+  faqs: stdFaqs("JPG to WebP converter"),
+});
+definePage("/png-to-webp", {
+  title: "PNG to WebP Converter — Keep Transparency | IMGSEO",
+  description: "Convert PNG to WebP in your browser and keep transparency, with bulk conversion and ZIP download. Free PNG to WebP converter, no uploads.",
+  h1: "PNG to WebP Converter",
+  answer: "Convert PNG images to WebP while keeping alpha transparency. This is especially useful for logos, icons and screenshots that are far heavier as PNG than they need to be on a web page.",
+  how: ["Drop PNG images.", "Choose quality; use higher settings for sharp graphics and text.", "Download WebP files or a ZIP."],
+  sections: [["Screenshots and text", "Lossy compression can soften small text. For screenshots, compare the preview at 100% zoom and raise quality or keep PNG if edges look fuzzy. Photos tolerate lower quality than diagrams."]],
+  faqs: stdFaqs("PNG to WebP converter"),
+});
+definePage("/free-online-image-compressor", {
+  title: "Image Compressor — Compress JPG, PNG & WebP | IMGSEO",
+  description: "Compress JPG, PNG and WebP images in your browser with a quality slider, measured results and ZIP download. Free image compressor, no uploads.",
+  h1: "Free Online Image Compressor",
+  answer: "Compress images with a quality slider and see the measured output size before you download. Resize to the display dimensions first for the biggest saving, then compress.",
+  how: ["Drop your images.", "Adjust quality and preview.", "Download individually or as a ZIP."],
+  sections: [
+    ["Quality settings", "Around 75–85% quality suits most photos. Lower settings save more bytes but can introduce visible artifacts around edges and gradients. There is no lossless setting for lossy formats — preview is the honest check."],
+    ["Exact size limits", "If a form or portal demands a specific limit, use <a href=\"/compress-image-to-kb\">compress image to KB</a> or a preset such as <a href=\"/compress-image-to-100kb\">100KB</a> instead of guessing with a slider."],
+  ],
+  faqs: stdFaqs("image compressor"),
+});
+definePage("/compress-jpg", {
+  title: "Compress JPG Online — Smaller JPEG Files | IMGSEO",
+  description: "Compress JPG and JPEG photos in your browser with quality control and measured results. Free JPG compressor for websites, forms and email.",
+  h1: "Compress JPG Images Online",
+  answer: "Compress JPG photos for websites, forms and email while previewing quality. JPG remains the safest format where WebP is not accepted, including Google Business Profile photos.",
+  how: ["Drop JPG photos.", "Set quality and check the measured size.", "Download the compressed JPG files."],
+  sections: [["JPG-specific notes", "JPG has no transparency and repeated re-saving degrades quality, so always compress from the original rather than from an already-compressed copy. For website publishing, compare a WebP version as well."]],
+  faqs: stdFaqs("JPG compressor"),
+});
+definePage("/compress-image-to-kb", {
+  title: "Compress Image to Exact KB Online Free | IMGSEO",
+  description: "Compress JPG, PNG and WebP images to an exact target size — 20KB, 50KB, 100KB or 200KB — in your browser. Free, no uploads, measured results.",
+  h1: "Compress Image to Exact KB Online",
+  answer: "Set a target such as 20KB, 50KB, 100KB or 200KB and the tool searches quality and dimensions in your browser to land at or below the limit, showing the measured result before download.",
+  how: ["Drop your images.", "Pick a preset or enter a custom KB target and output format.", "Compress, check the measured size, download or ZIP."],
+  sections: [
+    ["Preset pages", "Common limits have dedicated pages with the preset applied: <a href=\"/compress-image-to-20kb\">20KB</a>, <a href=\"/compress-image-to-50kb\">50KB</a>, <a href=\"/compress-image-to-100kb\">100KB</a> and <a href=\"/compress-image-to-200kb\">200KB</a>."],
+    ["Quality at small targets", "Very small targets force lower quality and sometimes smaller dimensions. Start from the sharpest original you have, crop tightly, and check faces and signatures at 100% zoom before submitting a form."],
+  ],
+  faqs: stdFaqs("target-size compressor"),
+});
+for (const n of [20, 50, 100, 200]) {
+  const use = n === 20 ? "signatures and small form photos" : n === 50 ? "passport-style photos and application portals" : n === 100 ? "portal photos, documents and web images" : "profile photos and larger document uploads";
+  definePage(`/compress-image-to-${n}kb`, {
+    title: `Compress Image to ${n}KB Online Free | IMGSEO`,
+    description: `Compress JPG, PNG and WebP images to ${n}KB or below in your browser. Free batch compression with no uploads and measured results for forms and portals.`,
+    h1: `Compress Image to ${n}KB Online`,
+    answer: `Compress images to ${n}KB or below for ${use}. The ${n}KB preset is already applied above; the tool adjusts quality and, if needed, dimensions in your browser and shows the measured result.`,
+    how: ["Drop your image.", `Confirm the ${n}KB target and output format (JPG suits most portals).`, "Compress, verify the measured size is under the limit, download."],
+    sections: [
+      ["Before you submit", `Portal rules change and differ by country and exam board, so check the current official size and dimension requirements for your form. This page handles the ${n}KB file-size limit; dimensions may have their own rule.`],
+      ["Getting a clearer result", "Crop tightly, use a plain background, and start from the original photo rather than a screenshot. If the result looks soft, try WebP output where the portal accepts it, or a slightly larger dimension at the same byte target."],
+    ],
+    faqs: [...stdFaqs(`${n}KB compressor`), { q: `Will the result definitely be under ${n}KB?`, a: `The tool searches for a result at or below ${n}KB and displays the measured size. Always confirm the displayed size before submitting, especially for very detailed images.` }],
+  });
+}
+definePage("/image-seo-checker", {
+  title: "Free Image SEO Checker — Filename, Size & Format | IMGSEO",
+  description: "Check image filenames, file size, dimensions and format for SEO in your browser. Free, no upload, no signup — with clear fixes for every issue found.",
+  h1: "Free Image SEO Checker",
+  answer: "Audit the file-level basics before publishing: descriptive hyphenated filenames, sensible file weight, right-sized dimensions and a modern format. Alt text is checked separately because only you know what the image shows.",
+  how: ["Drop your images.", "Review the score and fix list for each file.", "Rename, resize, compress or convert with the linked tools."],
+  sections: [["What a checker cannot do", "It cannot judge your page: width/height attributes, lazy loading, surrounding content or whether alt text matches the picture. Use the <a href=\"/image-seo\">image SEO checklist</a> for the on-page half. No score guarantees rankings."]],
+  faqs: stdFaqs("image SEO checker"),
+});
+definePage("/seo-image-renamer", {
+  title: "SEO Image File Name Generator — Bulk Rename | IMGSEO",
+  description: "Bulk rename images with descriptive, lowercase, hyphenated SEO filenames in your browser. Free pattern-based renamer with ZIP download, no uploads.",
+  h1: "SEO Image File Name Generator",
+  answer: "Rename camera files like IMG_2041.jpg into short, descriptive, lowercase, hyphenated names before uploading. Filenames are one small clue Google uses to understand an image.",
+  how: ["Drop images.", "Set an optional prefix and pattern using {prefix}, {name} and {n}.", "Preview the new names and download the renamed ZIP."],
+  sections: [["Naming guidance", "Describe the image in a few words, avoid keyword stuffing, and rename before uploading because changing a filename later changes its URL."]],
+  faqs: stdFaqs("image renamer"),
+});
+definePage("/image-resizer", {
+  title: "Free Image Resizer Online — JPG, PNG, WebP | IMGSEO",
+  description: "Resize images to exact pixel dimensions in your browser. Free bulk image resizer with aspect-ratio lock and JPG, WebP or PNG output — no uploads.",
+  h1: "Free Image Resizer Online",
+  answer: "Resize photos to the dimensions your layout displays. Serving a 4000px camera file in an 800px slot wastes bandwidth; resize first, then compress.",
+  how: ["Drop images.", "Enter width and height, keep aspect ratio on to fit inside the box.", "Resize and download."],
+  sections: [["Which size?", "See the <a href=\"/image-size-for-website\">image size for website guide</a> for hero, blog, product and social dimensions."]],
+  faqs: stdFaqs("image resizer"),
+});
+definePage("/webp-to-jpg", {
+  title: "WebP to JPG Converter — Free, No Upload | IMGSEO",
+  description: "Convert WebP images to JPG in your browser, in bulk, with ZIP download. Free WebP to JPG converter for software that cannot open WebP — no uploads.",
+  h1: "WebP to JPG Converter",
+  answer: "Convert WebP files back to universally supported JPG for older software, printers and upload forms. Batch conversion with quality control and ZIP download, in your browser.",
+  how: ["Drop WebP images.", "Set JPG quality.", "Download JPG files or a ZIP."],
+  sections: [["Transparency", "JPG has no transparency, so transparent areas become white. For logos and graphics, use the <a href=\"/webp-to-png\">WebP to PNG converter</a> instead."]],
+  faqs: stdFaqs("WebP to JPG converter"),
+});
+definePage("/webp-to-png", {
+  title: "WebP to PNG Converter — Keep Transparency | IMGSEO",
+  description: "Convert WebP to PNG in your browser and keep transparency. Free bulk WebP to PNG converter with ZIP download for editing and design workflows.",
+  h1: "WebP to PNG Converter",
+  answer: "Convert WebP to PNG when you need transparency preserved for editing, design tools or print. Batch conversion runs locally with ZIP download.",
+  how: ["Drop WebP images.", "Convert to PNG.", "Download PNG files or a ZIP."],
+  sections: [["When PNG is right", "PNG is lossless and keeps alpha transparency but files are larger. Use it as an editing master, then publish WebP or JPG on the web."]],
+  faqs: stdFaqs("WebP to PNG converter"),
+});
+definePage("/google-business-profile-photo-size", {
+  title: "Google Business Profile Photo Size & Requirements | IMGSEO",
+  description: "Google Business Profile photo requirements: JPG or PNG, 10KB–5MB, at least 720×720px. Resize and prepare GBP photos free in your browser.",
+  h1: "Google Business Profile Photo Size",
+  answer: "Google's stated Business Profile photo requirements: JPG or PNG format, between 10KB and 5MB, and at least 720×720 pixels for a clear result. Prepare photos to that spec with the resizer above.",
+  how: ["Drop your photo.", "Resize to 1080×1080 or your preferred crop at least 720×720.", "Download as JPG; compress if it exceeds 5MB."],
+  sections: [["Honest note on geotagging", "Embedding GPS coordinates in EXIF data is not a confirmed Google ranking factor. Use real photos, descriptive filenames, and keep your profile information accurate. For location metadata itself, see <a href=\"https://freegeotagger.com/\">FreeGeoTagger</a>."]],
+  faqs: stdFaqs("GBP photo resizer"),
+});
+definePage("/image-size-for-website", {
+  title: "Best Image Size for a Website (2026 Guide) | IMGSEO",
+  description: "Recommended image dimensions and file sizes for heroes, blog posts, products, thumbnails and social sharing — plus free tools to resize and compress.",
+  h1: "Best Image Size for a Website",
+  answer: "Match the file to the slot it fills, at roughly twice the display size for sharp screens, then compress. Practical starting points: hero 1600–1920px wide, blog image 1200×675, product 1200×1200, thumbnail 600×400, social share 1200×630.",
+  how: ["Find your slot in the table in the tool above.", "Resize with the image resizer.", "Convert to WebP and compress, then check the final weight."],
+  sections: [["Responsive images", "Serve several sizes with srcset so phones do not download desktop files, and set width/height attributes to avoid layout shift."]],
+  faqs: stdFaqs("image size guide"), schemaType: "Article",
+});
+definePage("/image-seo", {
+  title: "Image SEO Checklist — Alt Text, Names & Size | IMGSEO",
+  description: "A practical image SEO checklist: descriptive filenames, honest alt text, right dimensions, WebP format, compression and a pre-publish check.",
+  h1: "Image SEO Checklist",
+  answer: "Image SEO is mostly preparation: descriptive hyphenated filenames, alt text written for people, dimensions matched to the layout, a modern format, sensible compression, and relevant page context. No single tweak guarantees rankings.",
+  how: ["Check the file with the image SEO checker.", "Rename and write alt text.", "Resize, convert to WebP, compress, then publish with width/height attributes."],
+  sections: [
+    ["Alt text", "Describe what is in the image in plain language. Leave alt empty for purely decorative images. Do not stuff keywords or repeat the caption."],
+    ["Filenames and format", "Short descriptive lowercase names with hyphens. WebP for website photos, JPG where required, PNG for lossless transparency."],
+    ["Speed", "Right-size dimensions, compress with preview, lazy-load below-the-fold images, and reserve space with width/height to avoid layout shift."],
+  ],
+  faqs: [...stdFaqs("image SEO checklist"), { q: "Does Google use EXIF GPS data for ranking?", a: "Google has said it does not use EXIF GPS data for Search ranking. Treat geotagging as record-keeping, not an SEO tactic." }],
+  schemaType: "Article",
+});
+definePage("/about", {
+  title: "About IMGSEO — Free Browser Image Tools | IMGSEO",
+  description: "IMGSEO is a free suite of browser-based image tools — WebP converter, compressor, checker and renamer — operated alongside FreeGeoTagger and GeoMapSuite.",
+  h1: "About IMGSEO",
+  answer: "IMGSEO is a small suite of free image-preparation tools for people publishing on the web, operated by Jamshid Khan alongside FreeGeoTagger and GeoMapSuite. Tools run in your browser; images are not uploaded.",
+  how: ["Pick a tool.", "Process images locally.", "Download and publish."],
+  sections: [["Our approach", "We avoid invented statistics, fake reviews and ranking promises. Smaller, well-named, well-described images help speed and understanding; content quality does the rest."]],
+  faqs: stdFaqs("IMGSEO"), schemaType: "WebPage",
+});
+definePage("/contact", {
+  title: "Contact IMGSEO | IMGSEO",
+  description: "Contact IMGSEO for corrections, tool suggestions and privacy questions. IMGSEO is operated alongside FreeGeoTagger by Jamshid Khan.",
+  h1: "Contact IMGSEO",
+  answer: "Email contact@freegeotagger.com with IMGSEO in the subject for corrections, broken-tool reports, privacy questions or suggestions. That inbox is shared with our sister site FreeGeoTagger.",
+  how: ["Write what you were doing and which tool you used.", "Include your browser if something broke.", "Do not attach private image files."],
+  sections: [["Corrections", "We fix factual errors in our guides. Tell us the page and the claim and we will check it."]],
+  faqs: stdFaqs("IMGSEO contact"), schemaType: "WebPage",
+});
+definePage("/privacy", {
+  title: "Privacy Policy | IMGSEO",
+  description: "IMGSEO privacy policy: images are processed in your browser and not uploaded; Google Analytics runs only with your consent.",
+  h1: "Privacy Policy",
+  answer: "Last updated December 11, 2026. Image tools run in your browser and files are not uploaded to our servers. Google Analytics 4 (G-P1P0LY627X) counts visits and anonymous tool use, with analytics storage denied by default until you accept the consent banner.",
+  how: ["Use the tools without an account.", "Accept or reject analytics on the banner.", "Clear site data to change your choice."],
+  sections: [
+    ["Optional map", "The homepage optimizer's optional location step loads OpenStreetMap tiles and sends a place search you type to Nominatim. No other tool sends input anywhere."],
+    ["Contact", "Privacy questions: contact@freegeotagger.com with IMGSEO in the subject."],
+  ],
+  faqs: stdFaqs("privacy policy"), schemaType: "WebPage",
+});
+definePage("/terms", {
+  title: "Terms of Service | IMGSEO",
+  description: "IMGSEO terms of service for the free browser-based image converter, compressor, checker and renamer tools.",
+  h1: "Terms of Service",
+  answer: "Last updated December 11, 2026. The tools are free and provided as-is. You are responsible for your files and your right to publish results; we do not guarantee file sizes, visual results or search rankings.",
+  how: ["Use the tools for lawful image work.", "Check downloads before publishing.", "Contact us with questions."],
+  sections: [["Third parties", "Google Analytics with consent, and OpenStreetMap/Nominatim only if you open the optional map, have their own terms."]],
+  faqs: stdFaqs("terms"), schemaType: "WebPage",
+});
+if (pages["/blog"]) {
+  pages["/blog"].title = "Image SEO Blog — Guides & Tutorials | IMGSEO";
+  pages["/blog"].description = "Practical guides on image SEO, WebP conversion, image compression, alt text, filenames and Core Web Vitals.";
+  pages["/blog"].body = pages["/blog"].body
+    .replace("Technical guides, empirical benchmarks, and actionable frameworks to help you optimize visual assets, master Core Web Vitals, and dominate organic search.",
+             "Practical guides on image SEO, WebP conversion, compression, alt text and Core Web Vitals — without invented statistics.")
+    .replace("Image SEO & Web Performance Blog", "Image SEO Blog");
+  pages["/blog"].lastmod = TODAY;
+}
+// Remove geo-tagger routes (301 to freegeotagger.com in .htaccess) and noindex locales
+for (const route of Object.keys(pages)) {
+  if (/(^|\/)free-geo-tagger$/.test(route)) { delete pages[route]; continue; }
+  if (/^\/(es|pt|ar|id|hi)(\/|$)/.test(route)) pages[route].noindex = true;
+  const p = pages[route];
+  p.title = p.title.replace(/\| ImageSEO$/, "| IMGSEO").replace(/\s*\(2025\)/, "");
+  const clean = (s) => typeof s === "string" ? s
+    .replace(/WebAssembly/g, "Canvas")
+    .replace(/100% private/g, "private")
+    .replace(/unlimited/gi, "no daily cap on")
+    .replace(/70% smaller/g, "smaller")
+    .replace(/up to 70%/g, "substantially")
+    .replace(/without quality loss/gi, "with minimal visible quality loss")
+    .replace(/free forever/gi, "free")
+    .replace(/dominate/gi, "compete in") : s;
+  p.description = clean(p.description); p.body = clean(p.body);
+  if (p.faqs) p.faqs = p.faqs.map(f => ({ q: clean(f.q), a: clean(f.a) }));
+}
+// Blog: author + next steps + modified date (posts were claim-cleaned 2026-12-11)
+for (const route of Object.keys(pages)) {
+  if (route.startsWith("/blog/")) {
+    pages[route].dateModified = TODAY;
+    pages[route].lastmod = route === "/blog/does-webp-help-seo" ? TODAY : (pages[route].dateISO || "2026-09-23");
+    pages[route].body += `<section><h2>About the author</h2><p>Written by the IMGSEO Team. IMGSEO is operated by Jamshid Khan alongside <a href="https://freegeotagger.com/">FreeGeoTagger</a>. See <a href="/about">about IMGSEO</a>.</p></section>
+    <section><h2>Next step</h2><ul>${NEXT_LINKS.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></section>`;
+  }
+}
+
 const template = await readFile(join(outputDir, "index.html"), "utf8");
 
 // Clean base template: extract base shell without hardcoded tags
 let cleanTemplate = template
   .replace(/<title>[\s\S]*?<\/title>/i, "{{TITLE}}")
-  .replace(/<meta\s+name=["']description["']\s+content=["'][^"']*["']\s*\/?>/i, "{{DESCRIPTION}}")
+  .replace(/<meta\s+name=["']description["']\s+content=["'][^"']*["']\s*\/?>/i, "{{DESCRIPTION}}{{ROBOTS}}")
+  .replace(/<meta\s+name=["']keywords["'][^>]*>\n?\s*/i, "")
   .replace(/<link\s+rel=["']canonical["']\s+href=["'][^"']*["']\s*\/?>/i, "{{CANONICAL}}")
   .replace(/<link\s+rel=["']alternate["']\s+hreflang=["'][^"']*["']\s+href=["'][^"']*["']\s*\/?>\n?\s*/gi, "")
   .replace(/<!--\s*Open Graph[\s\S]*?(?=<link\s+rel=["']icon)/i, "{{SOCIAL_META}}\n    ")
@@ -2437,15 +2718,13 @@ for (const [route, page] of Object.entries(pages)) {
     <meta name="twitter:image" content="${ogImage}" />
     <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`;
 
-  // Reciprocal Hreflang Tag Generation
-  const baseRoute = route.replace(/^\/(es|pt|ar|id|hi)/, "") || "/";
+  // Locales are noindex; no hreflang cluster. EN pages self-reference only.
+  const isLocale = /^\/(es|pt|ar|id|hi)(\/|$)/.test(route);
   let hreflangTags = "";
-  for (const langCode of supportedLangCodes) {
-    const langRoute = langCode === "en" ? baseRoute : (baseRoute === "/" ? `/${langCode}` : `/${langCode}${baseRoute}`);
-    hreflangTags += `\n    <link rel="alternate" hreflang="${langCode}" href="${origin}${langRoute === "/" ? "/" : langRoute}" />`;
+  if (!isLocale) {
+    hreflangTags = `\n    <link rel="alternate" hreflang="en" href="${canonical}" />\n    <link rel="alternate" hreflang="x-default" href="${canonical}" />`;
   }
-  const defaultRoute = baseRoute;
-  hreflangTags += `\n    <link rel="alternate" hreflang="x-default" href="${origin}${defaultRoute === "/" ? "/" : defaultRoute}" />`;
+  const robotsTag = (page.noindex || isLocale) ? `\n    <meta name="robots" content="noindex, follow" />` : "";
 
   let schemas = [];
 
@@ -2456,15 +2735,7 @@ for (const [route, page] of Object.entries(pages)) {
       "@type": "WebSite",
       "name": "IMGSEO",
       "url": origin,
-      "description": page.description,
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": `${origin}/blog?q={search_term_string}`
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "description": page.description
     });
 
     schemas.push({
@@ -2494,11 +2765,11 @@ for (const [route, page] of Object.entries(pages)) {
       "url": canonical,
       "image": ogImage,
       "datePublished": page.dateISO || "2026-09-23",
-      "dateModified": page.dateISO || "2026-09-23",
+      "dateModified": page.dateModified || page.dateISO || "2026-09-23",
       "author": {
         "@type": "Organization",
         "name": page.author || "IMGSEO Team",
-        "url": origin
+        "url": `${origin}/about`
       },
       "publisher": {
         "@type": "Organization",
@@ -2557,11 +2828,14 @@ for (const [route, page] of Object.entries(pages)) {
   }
 
   const schemaTag = schemas.map(s => `<script type="application/ld+json">\n${JSON.stringify(s, null, 2)}\n</script>`).join("\n    ");
-  const rootContent = `<div id="root"></div>\n    <noscript>\n      ${page.body}\n    </noscript>`;
+  const staticNav = `<header style="border-bottom:1px solid #e2e8f0;padding:14px 20px;font-family:system-ui,sans-serif"><a href="/" style="font-weight:800;color:#0f172a;text-decoration:none">IMGSEO</a> <nav style="display:inline-block;margin-left:16px">${[["/free-webp-converter","WebP Converter"],["/free-online-image-compressor","Compressor"],["/image-seo-checker","Checker"],["/seo-image-renamer","Renamer"],["/blog","Blog"],["/about","About"]].map(([h,l]) => `<a href="${h}" style="margin-right:12px;color:#6d28d9">${l}</a>`).join("")}</nav></header>`;
+  const staticFooter = `<footer style="border-top:1px solid #e2e8f0;padding:20px;font-family:system-ui,sans-serif;font-size:14px;color:#475569"><p>IMGSEO — free browser image tools. Images are processed on your device and not uploaded.</p><p>${[["/about","About"],["/contact","Contact"],["/privacy","Privacy Policy"],["/terms","Terms of Service"],["/blog","Blog"],["/image-seo","Image SEO Checklist"]].map(([h,l]) => `<a href="${h}" style="margin-right:12px;color:#6d28d9">${l}</a>`).join("")}</p></footer>`;
+  const rootContent = `<div id="root">${staticNav}<div style="max-width:960px;margin:0 auto;padding:24px 20px;font-family:system-ui,sans-serif;line-height:1.65;color:#1e293b">${page.body}</div>${staticFooter}</div>`;
 
   let html = cleanTemplate
     .replace("{{TITLE}}", titleTag)
     .replace("{{DESCRIPTION}}", descTag)
+    .replace("{{ROBOTS}}", robotsTag)
     .replace("{{CANONICAL}}", `${canonicalTag}${hreflangTags}`)
     .replace("{{SOCIAL_META}}", socialMeta)
     .replaceAll("{{SCHEMA}}", schemaTag)
@@ -2610,10 +2884,11 @@ const notFoundOg = `<!-- Open Graph / Facebook -->
 let notFoundHtml = cleanTemplate
   .replace("{{TITLE}}", `<title>${notFoundTitle}</title>`)
   .replace("{{DESCRIPTION}}", `<meta name="description" content="${notFoundDesc}" />`)
-  .replace("{{CANONICAL}}", `<link rel="canonical" href="${notFoundCanonical}" />`)
+  .replace("{{CANONICAL}}", "")
+  .replace("{{ROBOTS}}", `<meta name="robots" content="noindex, follow" />`)
   .replace("{{SOCIAL_META}}", notFoundOg)
   .replaceAll("{{SCHEMA}}", "")
-  .replace("{{ROOT_CONTENT}}", '<div id="root"></div>\n    <noscript><main><h1>Page Not Found</h1><p>The requested page could not be found.</p><p><a href="/">Return to IMGSEO Home</a></p></main></noscript>');
+  .replace("{{ROOT_CONTENT}}", '<div id="root"><main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif"><h1>Page Not Found</h1><p>The requested page could not be found.</p><p><a href="/">Return to IMGSEO Home</a> · <a href="/image-seo-checker">Image SEO Checker</a> · <a href="/blog">Blog</a></p></main></div>');
 
 notFoundHtml = notFoundHtml.replace(/<html[^>]*>/i, '<html lang="en" dir="ltr">');
 
@@ -2621,6 +2896,54 @@ await writeFile(join(outputDir, "404.html"), notFoundHtml, "utf8");
 if (outputDir !== process.cwd()) {
   await writeFile(join(process.cwd(), "404.html"), notFoundHtml, "utf8");
 }
+
+
+// ─── sitemap.xml / robots.txt / llms.txt ───
+const sitemapRoutes = Object.entries(pages)
+  .filter(([route, page]) => !page.noindex && !/^\/(es|pt|ar|id|hi)(\/|$)/.test(route))
+  .sort(([a], [b]) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)));
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map(([route, page]) => `  <url>\n    <loc>${origin}${route === "/" ? "/" : route}</loc>\n    <lastmod>${page.lastmod || page.dateISO || TODAY}</lastmod>\n  </url>`).join("\n")}\n</urlset>\n`;
+const robotsTxt = `# IMGSEO — AI search crawlers are welcome; tools run in the browser.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: ${origin}/sitemap.xml
+`;
+const llmsTxt = `# IMGSEO
+
+> Free browser-based image tools for web publishing: WebP conversion, target-size compression, image SEO checking, SEO file renaming and resizing. Images are processed on the user's device and are not uploaded.
+
+## Tools
+${sitemapRoutes.filter(([r]) => !r.startsWith("/blog")).map(([r, p]) => `- [${p.title.split(" | ")[0]}](${origin}${r === "/" ? "/" : r}): ${p.description}`).join("\n")}
+
+## Guides
+${sitemapRoutes.filter(([r]) => r.startsWith("/blog/")).map(([r, p]) => `- [${p.title.split(" | ")[0]}](${origin}${r}): ${p.description}`).join("\n")}
+
+## Notes
+- WebP is not a ranking factor by itself; smaller files can help page speed.
+- Google does not use EXIF GPS data for Search ranking. Photo geotagging lives on our sister site https://freegeotagger.com/.
+- Privacy: ${origin}/privacy
+`;
+for (const [name, content] of [["sitemap.xml", sitemapXml], ["robots.txt", robotsTxt], ["llms.txt", llmsTxt]]) {
+  await writeFile(join(outputDir, name), content, "utf8");
+  if (outputDir !== process.cwd()) await writeFile(join(process.cwd(), name), content, "utf8");
+}
+console.log(`Sitemap: ${sitemapRoutes.length} indexable URLs`);
 
 console.log(`Successfully prerendered ${Object.keys(pages).length} routes + 404.html to ${outputDir} and root directory`);
 

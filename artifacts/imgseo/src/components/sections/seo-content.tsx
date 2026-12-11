@@ -8,14 +8,14 @@ const pillars = [
     wash: "from-violet-500/16 via-indigo-500/8 to-transparent",
     ring: "border-violet-300/60 dark:border-violet-700/50",
     title: "Name Images Like Search Terms",
-    summary: "Google reads the file name before it reads your page. Put the service and place name first.",
+    summary: "Filenames are one small clue about an image. Describe what it shows in a few words.",
     points: [
       "Use lowercase words separated with hyphens",
-      "Lead with the service keyword, then location",
+      "Describe the subject plainly",
       "Add business name only if it helps clarity",
     ],
     exampleLabel: "Example filename",
-    example: "emergency-plumber-doha-qatar-quickfix.webp",
+    example: "barista-pouring-latte-art.webp",
   },
   {
     number: "02",
@@ -24,14 +24,14 @@ const pillars = [
     wash: "from-sky-500/16 via-cyan-500/8 to-transparent",
     ring: "border-sky-300/60 dark:border-sky-700/50",
     title: "Write ALT Text for Humans First",
-    summary: "Describe what is actually in the image, then naturally connect it to the service and place.",
+    summary: "Describe what is actually in the image for people who cannot see it.",
     points: [
       "Keep it plain, specific, and readable",
-      "Mention the business type and location once",
+      "Include context only when it is true and useful",
       "Avoid repeating the same keyword unnaturally",
     ],
     exampleLabel: "Example ALT text",
-    example: '"Emergency plumber repairing a kitchen pipe in Doha, Qatar"',
+    example: '"Barista pouring latte art into a ceramic cup"',
   },
   {
     number: "03",
@@ -40,14 +40,14 @@ const pillars = [
     wash: "from-emerald-500/16 via-teal-500/8 to-transparent",
     ring: "border-emerald-300/60 dark:border-emerald-700/50",
     title: "Compress Before You Publish",
-    summary: "Fast-loading pages rank better locally because heavy image payloads drag down Core Web Vitals.",
+    summary: "Heavy images slow pages down. Resize to the display slot, then compress and preview.",
     points: [
       "Export in WebP for smaller public-facing images",
       "Aim for roughly 70-85% quality on most photos",
       "Keep common page images lean enough to load fast",
     ],
     exampleLabel: "Compression target",
-    example: "2 MB original -> 180 KB WebP",
+    example: "Check the measured size before download",
   },
   {
     number: "04",
@@ -55,15 +55,15 @@ const pillars = [
     accent: "text-amber-700 dark:text-amber-300",
     wash: "from-amber-500/16 via-orange-500/8 to-transparent",
     ring: "border-amber-300/60 dark:border-amber-700/50",
-    title: "Attach Location Signals",
-    summary: "Geo metadata reinforces place relevance when you are optimizing images for local intent and GBP usage.",
+    title: "Check Before You Publish",
+    summary: "Run the file through the checker: name, weight, dimensions and format, with fixes listed.",
     points: [
-      "Embed GPS coordinates before download",
-      "Use the actual business location when possible",
-      "Pair geo data with strong filenames and ALT text",
+      "Audit filename, size and dimensions",
+      "Fix the issues the checker flags",
+      "Write alt text that matches the image",
     ],
-    exampleLabel: "Example GPS data",
-    example: "25.285447, 51.531040",
+    exampleLabel: "Checker output",
+    example: "Score + fix list per file",
   },
 ];
 
@@ -78,11 +78,11 @@ export function SEOContent() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/6 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.2em] text-primary">
                 <Sparkles className="h-3.5 w-3.5" />
-                Local SEO Playbook
+                Image SEO Playbook
               </div>
-              <h2 className="mt-5 max-w-3xl text-3xl font-black tracking-tight md:text-4xl lg:text-5xl">Image SEO for Local Business</h2>
+              <h2 className="mt-5 max-w-3xl text-3xl font-black tracking-tight md:text-4xl lg:text-5xl">Image SEO, Done Honestly</h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-                The highest-impact image signals are simple: better names, better ALT text, smaller files, and stronger local relevance. This section turns them into a clean operating system your team can repeat.
+                The useful steps are simple: better names, honest alt text, right-sized files, and a final check before publishing.
               </p>
             </div>
 
@@ -90,7 +90,7 @@ export function SEOContent() {
               <div className="rounded-[1.5rem] border border-border/60 bg-muted/30 p-4">
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">Framework</p>
                 <p className="mt-2 text-lg font-black">4 signals</p>
-                <p className="mt-1 text-sm text-muted-foreground">Name, describe, compress, geo-tag.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Name, describe, compress, check.</p>
               </div>
               <div className="rounded-[1.5rem] border border-border/60 bg-muted/30 p-4">
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">Best Output</p>
@@ -99,8 +99,8 @@ export function SEOContent() {
               </div>
               <div className="rounded-[1.5rem] border border-border/60 bg-muted/30 p-4">
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">Best Use</p>
-                <p className="mt-2 text-lg font-black">Local landing pages</p>
-                <p className="mt-1 text-sm text-muted-foreground">Service, city, and GBP-oriented assets.</p>
+                <p className="mt-2 text-lg font-black">Websites & blogs</p>
+                <p className="mt-1 text-sm text-muted-foreground">Heroes, articles, products and profiles.</p>
               </div>
             </div>
           </div>

@@ -20,7 +20,7 @@ const steps = [
     gradient: "from-blue-500 to-cyan-500",
     shadow: "shadow-blue-500/25",
     title: "Download & Publish",
-    description: "Download optimised images individually or as a ZIP — with GPS geo-tags embedded if you set a business location.",
+    description: "Download optimized images individually or as a ZIP, with measured file sizes.",
   },
 ];
 

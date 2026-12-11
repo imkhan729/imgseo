@@ -6,7 +6,7 @@ const features = [
     gradient: "from-violet-500 to-indigo-600",
     num: "01",
     title: "Smart Compression",
-    description: "Reduce file size by up to 90% using HTML5 Canvas — zero server uploads, zero privacy risk. Quality slider gives you full control.",
+    description: "Reduce file size with a quality slider and preview the measured result before download — no server uploads.",
     wide: true,
   },
   {
@@ -14,14 +14,14 @@ const features = [
     gradient: "from-blue-500 to-cyan-500",
     num: "02",
     title: "Format Conversion",
-    description: "Convert any image to WebP, JPEG, or PNG. WebP delivers 30–40% smaller files for better Core Web Vitals.",
+    description: "Convert images to WebP, JPEG, or PNG. WebP is usually smaller than JPG or PNG at similar quality, which helps page speed.",
   },
   {
     icon: Tag,
     gradient: "from-emerald-500 to-teal-500",
     num: "03",
     title: "SEO File Naming",
-    description: "Auto-generate keyword-rich names like best-plumber-doha.webp that Google reads as strong ranking signals.",
+    description: "Generate descriptive names like blue-running-shoes.webp — filenames are one small clue Google uses to understand an image.",
   },
   {
     icon: Type,
@@ -35,14 +35,14 @@ const features = [
     gradient: "from-rose-500 to-pink-500",
     num: "05",
     title: "Bulk ZIP Download",
-    description: "Upload dozens of images, process them all, and download a single ZIP — one click.",
+    description: "Process multiple images and download them as a single ZIP.",
   },
   {
     icon: MapPin,
     gradient: "from-purple-500 to-fuchsia-500",
     num: "06",
-    title: "GPS Geo Tagging",
-    description: "Embed real GPS EXIF coordinates into your JPEG images in-browser. No ExifTool. No third-party uploads.",
+    title: "Image SEO Checker",
+    description: "Audit filenames, file weight, dimensions and format before publishing, with clear fixes for each issue.",
   },
 ];
 
@@ -54,7 +54,7 @@ export function Features() {
           <p className="eyebrow mb-3">What you get</p>
           <h2 className="mb-4 text-3xl font-black tracking-tight md:text-4xl lg:text-5xl">Six tools. One browser tab.</h2>
           <p className="mx-auto max-w-xl text-lg text-muted-foreground">
-            Everything a local business needs to rank higher in Google image search — no installs, no accounts.
+            The image-preparation steps that matter before publishing — no installs, no accounts.
           </p>
         </div>
 

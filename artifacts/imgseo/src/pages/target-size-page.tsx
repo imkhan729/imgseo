@@ -8,11 +8,11 @@ import { Sliders, ShieldCheck, Zap, FileCheck } from "lucide-react";
 const faqItems = [
   {
     question: "How does the target-size compressor reach an exact KB limit (20KB, 50KB, 100KB, 200KB)?",
-    answer: "Our tool executes an iterative binary-search optimization algorithm in your browser memory. It automatically calculates the optimal compression ratio and canvas resolution to guarantee your final file is strictly at or below your target KB limit without unnecessary degradation."
+    answer: "Our tool executes an iterative binary-search optimization algorithm in your browser memory. It automatically calculates the optimal compression ratio and canvas resolution to bring your final file to or below your target KB limit while keeping as much quality as the limit allows. The measured result size is shown before download."
   },
   {
     question: "Are my confidential photos or passport scans uploaded to an external server?",
-    answer: "No. All compression, analysis, and downloads execute 100% locally inside your browser memory using HTML5 Canvas. Your sensitive identity files, visa scans, and personal documents never leave your computer."
+    answer: "No. All compression, analysis, and downloads execute locally inside your browser using HTML5 Canvas. Your identity files and documents are not uploaded to our servers."
   },
   {
     question: "Which image formats are supported for exact KB compression?",
@@ -20,7 +20,7 @@ const faqItems = [
   },
   {
     question: "Can I compress multiple images to the same KB target at once and download a ZIP?",
-    answer: "Yes. You can drag and drop dozens of images, select your preset target limit (e.g. 50KB or 100KB), and download them individually or as a single batch ZIP archive."
+    answer: "Yes. You can drag and drop multiple images, select your preset target limit (e.g. 50KB or 100KB), and download them individually or as a single batch ZIP archive."
   },
   {
     question: "Why do government job portals and visa applications enforce strict KB limits?",
@@ -28,17 +28,19 @@ const faqItems = [
   },
   {
     question: "How does compressing images below 100KB boost SEO and Core Web Vitals?",
-    answer: "Serving images under 100KB dramatically reduces mobile data transfer, speeds up Largest Contentful Paint (LCP), and prevents Cumulative Layout Shift (CLS), improving Google search rankings."
+    answer: "Lighter images reduce mobile data transfer and can improve Largest Contentful Paint (LCP). File size alone does not prevent layout shift — set width and height attributes for that."
   }
 ];
 
-export default function TargetSizePage() {
+export default function TargetSizePage({ presetKB }: { presetKB?: number } & Record<string, unknown>) {
+  const preset = presetKB ?? 100;
+  const path = presetKB ? `/compress-image-to-${presetKB}kb` : "/compress-image-to-kb";
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Compress Image to KB (20KB, 50KB, 100KB, 200KB)",
-    "url": "https://imageseo.cc/compress-image-to-kb",
-    "description": "Compress images to exact target file sizes (20KB, 50KB, 100KB, 200KB) online in your browser. 100% private, free batch processing with zero uploads.",
+    "name": presetKB ? `Compress Image to ${presetKB}KB` : "Compress Image to KB (20KB, 50KB, 100KB, 200KB)",
+    "url": `https://imageseo.cc${path}`,
+    "description": "Compress images to an exact target file size in your browser. Free batch processing with no uploads.",
     "applicationCategory": "UtilitiesApplication, SEOApplication",
     "operatingSystem": "All",
     "offers": { "@type": "Offer", "price": "0.00", "priceCurrency": "USD" }
@@ -47,9 +49,9 @@ export default function TargetSizePage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SeoHead
-        title="Compress Image to 20KB, 50KB, 100KB, 200KB Online | IMGSEO"
-        description="Compress JPG, PNG, and WebP images to exact target sizes (20KB, 50KB, 100KB, 200KB) in your browser. Free batch compression with zero uploads."
-        path="/compress-image-to-kb"
+        title={presetKB ? `Compress Image to ${presetKB}KB Online Free | IMGSEO` : "Compress Image to Exact KB Online Free | IMGSEO"}
+        description={presetKB ? `Compress JPG, PNG and WebP images to ${presetKB}KB or below in your browser. Free batch compression with no uploads and measured results.` : "Compress JPG, PNG and WebP images to an exact target size — 20KB, 50KB, 100KB or 200KB — in your browser. Free, no uploads."}
+        path={path}
         schema={schema}
       />
       <Navbar />
@@ -62,15 +64,23 @@ export default function TargetSizePage() {
                 Target Size Optimizer
               </div>
               <h1 className="mt-6 text-4xl font-black tracking-tight text-slate-900 dark:text-white md:text-6xl">
-                Compress Image to Exact KB Online
+                {presetKB ? `Compress Image to ${presetKB}KB Online` : "Compress Image to Exact KB Online"}
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-400 md:text-lg">
                 Easily reduce photo size to 20KB, 50KB, 100KB, or 200KB for government portals, job applications, visa submissions, and high-speed web publishing.
               </p>
             </div>
 
-            <TargetSizeCompressor />
+            <TargetSizeCompressor initialTargetKB={preset} />
 
+            {presetKB ? (
+              <p className="text-center text-sm text-slate-600">
+                Need a different limit?{" "}
+                {[20,50,100,200].filter((n) => n !== presetKB).map((n) => (
+                  <a key={n} href={`/compress-image-to-${n}kb`} className="mx-1 font-semibold text-violet-700 underline">{n}KB</a>
+                ))}
+              </p>
+            ) : null}
             {/* Educational / Intent-Rich Section */}
             <div className="grid gap-6 md:grid-cols-3">
               <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-950">
@@ -87,7 +97,7 @@ export default function TargetSizePage() {
                 <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center dark:bg-indigo-950/40">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">100% Private Processing</h3>
+                <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">Private, in-browser processing</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   Your ID photos, documents, and personal images stay on your device. All calculations run in your browser sandbox without server uploads.
                 </p>
@@ -99,7 +109,7 @@ export default function TargetSizePage() {
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">Batch & ZIP Downloads</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                  Compress multiple files simultaneously with individual size tracking and export all results in a single organized ZIP archive.
+                  Compress multiple files with individual size tracking and export all results in a single organized ZIP archive.
                 </p>
               </div>
             </div>

@@ -4,6 +4,7 @@ import JSZip from "jszip";
 import { Slider } from "@/components/ui/slider";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { trackDownload, trackToolUsed } from "@/lib/analytics";
 
 type CompressionFormat = "image/webp" | "image/jpeg" | "image/png" | "original";
 
@@ -223,6 +224,7 @@ export function SimpleImageCompressor() {
   };
 
   const downloadOne = (image: CompressedImage) => {
+    trackDownload("image_compressor", 1);
     if (!image.compressedUrl || !image.compressedBlob) return;
     const link = document.createElement("a");
     link.href = image.compressedUrl;
@@ -232,6 +234,7 @@ export function SimpleImageCompressor() {
   };
 
   const downloadAll = async () => {
+    trackDownload("image_compressor");
     if (!doneImages.length) return;
     if (doneImages.length === 1) {
       downloadOne(doneImages[0]);

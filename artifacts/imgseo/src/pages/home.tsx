@@ -64,8 +64,8 @@ export default function Home() {
   return (
     <div id="top" className="flex min-h-screen flex-col bg-slate-50">
       <SeoHead
-        title="Free Image SEO Tools: Compress, Convert & Geotag | IMGSEO"
-        description="Use free browser-based tools to compress images, convert to WebP, and add GPS metadata. Processing happens locally for a privacy-conscious image SEO workflow."
+        title="Free WebP Converter & Image Compressor | IMGSEO"
+        description="Convert images to WebP, compress to an exact KB size, check filenames and rename files for SEO — free in your browser, with no uploads and no signup."
         path="/"
       />
       <Navbar />

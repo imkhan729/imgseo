@@ -44,11 +44,6 @@ const toolModes: { key: ToolMode; label: string; summary: string }[] = [
     summary: "Convert JPG and PNG into lighter WebP files for faster pages and better Core Web Vitals.",
   },
   {
-    key: "geo-tagger",
-    label: "Geo Tagger",
-    summary: "Embed GPS metadata into your image exports for stronger local relevance.",
-  },
-  {
     key: "online-image-compressor",
     label: "Online Image Compressor",
     summary: "Reduce image size with quality controls tuned for speed and visual clarity.",

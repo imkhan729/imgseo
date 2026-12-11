@@ -34,7 +34,7 @@ export default function BlogIndex() {
     "@type": "Blog",
     "name": "IMGSEO Image Optimization & SEO Blog",
     "url": "https://imageseo.cc/blog",
-    "description": "Expert guides, technical deep-dives, and performance studies on image SEO, Core Web Vitals, WebP conversion, and local search rankings.",
+    "description": "Practical guides on image SEO, WebP conversion, compression and Core Web Vitals.",
     "publisher": {
       "@type": "Organization",
       "name": "IMGSEO",
@@ -49,8 +49,8 @@ export default function BlogIndex() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SeoHead
-        title="Image SEO & Web Performance Blog — Guides & Tutorials | IMGSEO"
-        description="In-depth guides, research studies, and actionable tutorials on image SEO, WebP conversion, GPS geotagging, Core Web Vitals (LCP), and Google rankings."
+        title="Image SEO Blog — Guides & Tutorials | IMGSEO"
+        description="Practical guides on image SEO, WebP conversion, image compression, alt text, filenames and Core Web Vitals."
         path="/blog"
         schema={schema}
       />

@@ -4,6 +4,7 @@ import { toast } from "@/hooks/use-toast";
 import piexif from "piexifjs";
 import JSZip from "jszip";
 import { cn } from "@/lib/utils";
+import { trackDownload, trackToolUsed } from "@/lib/analytics";
 
 const GeoMap = lazy(() => import("./geo-map").then((module) => ({ default: module.GeoMap })));
 
@@ -365,6 +366,7 @@ export function CompleteOptimizer() {
   const savingsPct = files.length > 0 && estimatedSize < totalOriginalSize ? Math.round((1 - (estimatedSize / totalOriginalSize)) * 100) : 0;
 
   const processAndDownload = async () => {
+    trackToolUsed("complete_optimizer");
     if (files.length === 0) return;
     setIsProcessing(true);
 

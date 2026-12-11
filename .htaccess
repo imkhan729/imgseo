@@ -1,38 +1,51 @@
+# IMGSEO — Hostinger/Apache. Canonical URL form: no trailing slash.
+DirectorySlash Off
+Options -Indexes
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # 1. Direct pass-through for sitemap and robots
-  RewriteRule ^sitemap\.xml$ - [L]
-  RewriteRule ^robots\.txt$ - [L]
-
-  # Reject legacy/case-variant sitemap submissions instead of serving the SPA shell.
-  # This makes old Search Console entries clearly unavailable while preserving the
-  # canonical lowercase /sitemap.xml endpoint above.
-  RewriteRule ^sitemap[0-9]+\.xml$ - [G,L,NC]
-  RewriteRule ^sitemap\.xml$ - [G,L,NC]
-
-  # 2. Force HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteRule ^(.*)$ https://imageseo.cc/$1 [R=301,L]
-
-  # 3. Force non-WWW
+  # Force HTTPS + non-WWW
+  RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.imageseo\.cc$ [NC]
   RewriteRule ^(.*)$ https://imageseo.cc/$1 [R=301,L]
 
-  # 4. Strip index.html from URL requests
-  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+/)*index\.html\ HTTP/ [NC]
-  RewriteRule ^(([^/]+/)*)index\.html$ https://imageseo.cc/$1 [R=301,L]
+  # Repository internals are not web content (source + build live in one repo)
+  RewriteRule ^(artifacts|scripts|lib|docs)(/|$) - [F,L]
+  RewriteRule (^|/)\. - [F,L]
 
-  # 5. Handle SPA fallback if direct file doesn't exist
+  # Geotagging moved to sister site FreeGeoTagger
+  RewriteRule ^(es/|pt/|ar/|id/|hi/)?free-geo-tagger/?$ https://freegeotagger.com/ [R=301,L]
+
+  # Legacy URL that still earns impressions
+  RewriteRule ^webp-converter/?$ /free-webp-converter [R=301,L]
+
+  # Strip /index.html -> canonical no-slash URL
+  RewriteRule ^(.+)/index\.html$ /$1 [R=301,L]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # Trailing slash -> no slash (except root)
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Serve prerendered route directories at their no-slash URL
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(.*)$ /index.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
 
+  # Anything else falls through to a real 404 (no SPA soft-404)
   ErrorDocument 404 /404.html
 </IfModule>
 
-# MIME Types
+# Deny source/config/data files anywhere in the tree
+<FilesMatch "\.(json|ya?ml|zip|mjs|ts|tsx|csv|map|lock)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(pnpm-lock\.yaml|package\.json|tsconfig.*\.json|\.npmrc|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+
 <IfModule mod_mime.c>
   AddType application/xml .xml
   AddType text/plain .txt
@@ -40,45 +53,23 @@
   AddType image/svg+xml .svg
 </IfModule>
 
-# Security & Crawler Headers
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  
-  <FilesMatch "^(sitemap\.xml|robots\.txt)$">
-    Header set Access-Control-Allow-Origin "*"
+  Header set Permissions-Policy "camera=(), microphone=()"
+
+  <FilesMatch "^(sitemap\.xml|robots\.txt|llms\.txt)$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
   </FilesMatch>
-</IfModule>
-
-# Gzip / Brotli Compression
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml application/wasm image/svg+xml
-</IfModule>
-
-# Browser Caching
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/x-icon "access plus 1 year"
-  ExpiresByType font/woff2 "access plus 1 year"
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType text/javascript "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType application/wasm "access plus 1 year"
-  ExpiresByType application/xml "access plus 1 hour"
-  ExpiresByType text/html "access plus 0 seconds"
-</IfModule>
-
-<IfModule mod_headers.c>
-  <FilesMatch "\.(css|js|mjs|woff2|svg|jpg|jpeg|png|webp|ico|wasm)$">
+  <FilesMatch "\.(css|js|woff2|svg|jpg|jpeg|png|webp|ico)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\.(html)$">
+  <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>

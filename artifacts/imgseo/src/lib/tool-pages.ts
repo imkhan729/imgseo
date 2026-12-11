@@ -114,9 +114,9 @@ export const toolPageConfigs: Record<ToolMode, ToolPageConfig> = {
     ],
     faq: [
       {
-        question: "Is this WebP converter completely free and unlimited?",
+        question: "Is this WebP converter free?",
         answer:
-          "Yes. The converter runs 100% locally in your browser sandbox, requires no account or subscription, and allows unlimited conversions with zero file queues.",
+          "Yes. The converter runs locally in your browser, requires no account, and has no daily conversion cap. Very large batches depend on your device memory.",
       },
       {
         question: "Does converting JPG or PNG to WebP reduce image quality?",
@@ -339,18 +339,19 @@ export const toolPageConfigs: Record<ToolMode, ToolPageConfig> = {
       {
         question: "Are my photos uploaded to any server or stored anywhere?",
         answer:
-          "Never. All compression operations run 100% on the client side in your web browser. Your private images are never transferred over the network.",
+          "No. Compression runs on the client side in your web browser; image files are not uploaded to our servers.",
       },
     ],
   },
 };
 
-export const toolPageList = Object.values(toolPageConfigs);
+export const toolPageList = Object.values(toolPageConfigs).filter((c) => c.mode !== "geo-tagger");
 
 export function getToolConfigByPath(path: string) {
   return toolPageList.find((config) => config.path === path);
 }
 
 export function getToolPath(mode: ToolMode) {
+  if (mode === "image-seo-checker") return "/image-seo-checker";
   return toolPageConfigs[mode].path;
 }

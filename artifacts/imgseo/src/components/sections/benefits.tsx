@@ -26,7 +26,7 @@ const benefits = [
     wash: "from-amber-500/16 via-orange-500/8 to-transparent",
     ring: "border-amber-300/60 dark:border-amber-700/60",
     title: "Stronger Local Signals",
-    body: "Location-specific naming and GPS metadata reinforce service-area intent for city pages, map visibility, and local business profiles.",
+    body: "Descriptive filenames and honest alt text help search engines and screen readers understand what each image shows.",
   },
   {
     number: "04",

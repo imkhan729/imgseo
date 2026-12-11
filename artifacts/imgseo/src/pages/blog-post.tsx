@@ -407,7 +407,7 @@ export default function BlogPost() {
             <Zap className="h-10 w-10 mx-auto mb-3 opacity-90" />
             <h3 className="text-2xl md:text-3xl font-black mb-3">Optimize Your Images in Seconds</h3>
             <p className="text-base opacity-90 mb-6 max-w-lg mx-auto">
-              Put these image SEO tactics into action right now — free, private, client-side, in under 60 seconds.
+              Put these image SEO steps into action — free and client-side, with no uploads.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
@@ -417,10 +417,10 @@ export default function BlogPost() {
                 WebP Converter →
               </a>
               <a
-                href="/free-geo-tagger"
+                href="/image-seo-checker"
                 className="px-6 py-3 rounded-full bg-violet-800/60 hover:bg-violet-800/80 text-white text-sm font-bold transition-colors border border-white/20"
               >
-                Free Geo Tagger →
+                Image SEO Checker →
               </a>
               <a
                 href="/compress-image-to-kb"

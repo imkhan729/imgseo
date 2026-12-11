@@ -19,7 +19,7 @@ const guides: {
     accent: "from-sky-500/20 via-cyan-500/10 to-transparent",
     badge: "text-sky-700 border-sky-300/60 bg-sky-50/80 dark:text-sky-300 dark:border-sky-700/50 dark:bg-sky-950/30",
     copy:
-      "Convert heavy JPG and PNG files into clean WebP assets for faster page loads, lighter landing pages, and stronger Core Web Vitals. This free WebP converter helps local businesses publish smaller image files without losing the visual quality they need for service pages, location pages, and Google Business Profile support content.",
+      "Convert JPG and PNG files to WebP for lighter pages. Preview quality before download and keep the original if the result does not look right — conversion is a trade-off you control.",
     points: [
       "Shrink image weight for faster mobile performance",
       "Prepare cleaner assets for service pages and blog content",
@@ -27,18 +27,18 @@ const guides: {
     ],
   },
   {
-    id: "geo-tagger",
-    eyebrow: "Local relevance",
-    title: "Free Geo Tagger",
+    id: "image-seo-checker" as ToolMode,
+    eyebrow: "Audit first",
+    title: "Image SEO Checker",
     icon: MapPinned,
     accent: "from-amber-500/20 via-orange-500/10 to-transparent",
     badge: "text-amber-700 border-amber-300/60 bg-amber-50/80 dark:text-amber-300 dark:border-amber-700/50 dark:bg-amber-950/30",
     copy:
-      "Add latitude and longitude metadata directly into your images with a free geo tagger built for local SEO workflows. When paired with descriptive file names, accurate ALT text, and place-based landing pages, geo-tagged images can strengthen the local context around your brand assets before you upload them to your website or listings.",
+      "Audit filenames, file weight, dimensions and format before publishing. The checker scores each file and lists concrete fixes, so you know whether to rename, resize, compress or convert first.",
     points: [
-      "Embed GPS coordinates in-browser with no uploads",
-      "Match photos to real business locations and service areas",
-      "Combine metadata with filenames and captions for stronger local signals",
+      "Check files locally with no uploads",
+      "Spot generic camera filenames and oversized files",
+      "Get a clear fix list for every image",
     ],
   },
   {
@@ -49,7 +49,7 @@ const guides: {
     accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
     badge: "text-emerald-700 border-emerald-300/60 bg-emerald-50/80 dark:text-emerald-300 dark:border-emerald-700/50 dark:bg-emerald-950/30",
     copy:
-      "Use the online image compressor to reduce large photo files before they slow down your homepage, local landing pages, and article templates. Smaller images help pages render faster, reduce bounce risk on mobile, and make it easier to keep visual content SEO-friendly while still looking polished and conversion-ready.",
+      "Reduce large photo files before they slow down your pages. Smaller images help pages render faster on mobile while keeping the visual quality your layout needs.",
     points: [
       "Control quality and export format from one tool",
       "Reduce page bloat across galleries, blogs, and hero sections",
@@ -72,7 +72,7 @@ export function ToolGuides() {
             </div>
             <h2 className="mt-5 text-3xl font-black tracking-tight md:text-4xl lg:text-5xl">Three free image SEO tools in one workflow</h2>
             <p className="mt-4 text-base leading-7 text-muted-foreground">
-              IMGSEO combines a free WebP converter, a free geo tagger, and an online image compressor inside one browser-based workflow. That means you can prep images for search visibility, local relevance, and page speed without sending files to a third-party server.
+              IMGSEO combines a WebP converter, an image SEO checker, and an online image compressor in one browser-based workflow, so you can prep images for publishing without sending files to a server.
             </p>
           </div>
 

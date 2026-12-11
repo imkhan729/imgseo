@@ -5,7 +5,7 @@ const cases = [
   { 
     icon: Utensils, 
     label: "Restaurants & Cafes", 
-    desc: "Geo-tag menu items and interior shots to dominate 'food near me' local map packs.",
+    desc: "Resize and compress menu and interior photos so pages load fast on mobile.",
     iconColor: "text-orange-500 dark:text-orange-400",
     gradient: "from-orange-500/5 dark:from-orange-500/20 to-transparent",
   },
@@ -26,14 +26,14 @@ const cases = [
   { 
     icon: Scissors, 
     label: "Salons & Spas", 
-    desc: "Add GPS metadata to your portfolio images to attract clients in your specific zip code.",
+    desc: "Rename portfolio images descriptively and check their weight before publishing.",
     iconColor: "text-pink-500 dark:text-pink-400",
     gradient: "from-pink-500/5 dark:from-pink-500/20 to-transparent",
   },
   { 
     icon: ShoppingBag, 
     label: "Retail Shops", 
-    desc: "Generate perfectly named product images to rank high in Google Image Search.",
+    desc: "Give product images clear filenames and consistent dimensions.",
     iconColor: "text-violet-500 dark:text-violet-400",
     gradient: "from-violet-500/5 dark:from-violet-500/20 to-transparent",
   },
@@ -62,7 +62,7 @@ export function UseCases() {
             Built for Every Local Business
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Whether you run a solo plumbing business or manage a multi-location real estate agency, IMGSEO gives your visual assets the exact data Google needs to rank them higher.
+            Whether you run a shop, a blog or an agency site, IMGSEO helps you publish lighter, better-described images.
           </p>
         </div>
 

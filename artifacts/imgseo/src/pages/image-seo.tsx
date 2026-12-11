@@ -106,7 +106,7 @@ export default function ImageSeoPage() {
             </Accordion>
           </section>
 
-          <p className="mt-8 text-sm text-slate-600">Need location metadata? <a className="font-bold text-violet-700 hover:underline" href="/free-geo-tagger">Use the browser-based geo tagger →</a></p>
+          <p className="mt-8 text-sm text-slate-600">Start by auditing your files with the <a className="font-bold text-violet-700 hover:underline" href="/image-seo-checker">free image SEO checker →</a></p>
 
           <section className="mt-12">
             <h2 className="text-2xl font-black text-slate-900">Sources</h2>

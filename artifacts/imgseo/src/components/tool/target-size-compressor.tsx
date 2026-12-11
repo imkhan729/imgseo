@@ -3,6 +3,7 @@ import { Download, UploadCloud, X, Image as ImageIcon, Check, Sliders, ShieldChe
 import JSZip from "jszip";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { trackDownload, trackToolUsed } from "@/lib/analytics";
 
 type OutputFormat = "image/jpeg" | "image/webp";
 
@@ -108,9 +109,9 @@ async function compressToTargetKB(file: File, targetKB: number, outputFormat: Ou
   });
 }
 
-export function TargetSizeCompressor() {
+export function TargetSizeCompressor({ initialTargetKB = 100 }: { initialTargetKB?: number }) {
   const [items, setItems] = useState<TargetItem[]>([]);
-  const [targetKB, setTargetKB] = useState<number>(100);
+  const [targetKB, setTargetKB] = useState<number>(initialTargetKB);
   const [format, setFormat] = useState<OutputFormat>("image/jpeg");
   const [isProcessing, setIsProcessing] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -140,6 +141,7 @@ export function TargetSizeCompressor() {
   };
 
   const processAll = async (overrideTarget?: number, overrideFormat?: OutputFormat) => {
+    trackToolUsed(`compress_to_${overrideTarget ?? targetKB}kb`, items.length);
     const tKB = overrideTarget ?? targetKB;
     const fmt = overrideFormat ?? format;
     setIsProcessing(true);
@@ -174,6 +176,7 @@ export function TargetSizeCompressor() {
   };
 
   const downloadSingle = (item: TargetItem) => {
+    trackDownload(`compress_to_${targetKB}kb`, 1);
     if (!item.compressedBlob) return;
     const ext = format === "image/jpeg" ? "jpg" : "webp";
     const nameWithoutExt = item.file.name.replace(/\.[^/.]+$/, "");
@@ -184,6 +187,7 @@ export function TargetSizeCompressor() {
   };
 
   const downloadAllZip = async () => {
+    trackDownload(`compress_to_${targetKB}kb`, items.length);
     const readyItems = items.filter((i) => i.compressedBlob);
     if (readyItems.length === 0) return;
 

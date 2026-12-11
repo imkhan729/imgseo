@@ -6,35 +6,46 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (window.localStorage.getItem('imgseo-consent-v1') === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch (e) {}
       gtag('js', new Date());
       gtag('config', 'G-P1P0LY627X');
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IMGSEO | Free Image Optimizer, Geo Tagger & WebP Converter for SEO</title>
-    <meta name="description" content="The ultimate free image SEO tool. Fast geo tagger, online image compressor, WebP converter, and SEO file name generator. Process images locally with zero uploads." />
-    <meta name="keywords" content="free geo tag, free geotagger, fast geo tag, fast geotagger, image seo, webp converter, online image compressor, add gps to photo, local seo images" />
+    <title>Free WebP Converter &amp; Image Compressor | IMGSEO</title>
+    <meta name="description" content="Convert images to WebP, compress to an exact KB size, check filenames and rename files for SEO — free in your browser, with no uploads and no signup." />
     <link rel="canonical" href="https://imageseo.cc/" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://imageseo.cc/" />
-    <meta property="og:title" content="IMGSEO | Free Image SEO & Geo Tagger Tool" />
-    <meta property="og:description" content="Compress, convert, and geotag images in your browser. Free client-side tools for lighter files, useful metadata, and privacy-conscious publishing." />
+    <meta property="og:title" content="Free WebP Converter &amp; Image Compressor | IMGSEO" />
+    <meta property="og:description" content="Convert to WebP, compress to an exact KB size, check and rename images for SEO — free in your browser, no uploads." />
     <meta property="og:site_name" content="IMGSEO" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://imageseo.cc/opengraph.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="IMGSEO - Free Image Optimization & Geo Tagging Tools" />
+    <meta property="og:image:alt" content="IMGSEO - Free WebP Converter and Image Compressor" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://imageseo.cc/" />
-    <meta name="twitter:title" content="IMGSEO | Free Image SEO & Geo Tagger Tool" />
-    <meta name="twitter:description" content="Compress, convert, and geotag images in your browser. Free client-side tools for lighter files, useful metadata, and privacy-conscious publishing." />
+    <meta name="twitter:title" content="Free WebP Converter &amp; Image Compressor | IMGSEO" />
+    <meta name="twitter:description" content="Convert to WebP, compress to an exact KB size, check and rename images for SEO — free in your browser, no uploads." />
     <meta name="twitter:image" content="https://imageseo.cc/opengraph.jpg" />
-    <meta name="twitter:image:alt" content="IMGSEO - Free Image Optimization & Geo Tagging Tools" />
+    <meta name="twitter:image:alt" content="IMGSEO - Free WebP Converter and Image Compressor" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json">
@@ -51,8 +62,8 @@
           "price": "0.00",
           "priceCurrency": "USD"
         },
-        "description": "Free browser-based image optimization tool for local SEO. Fast geo tagger, online image compressor, convert to WebP, and generate optimized file names.",
-        "featureList": "Free geo tag, fast geotagger, bulk image compression, WebP conversion, local SEO optimization."
+        "description": "Free browser-based image tools for web publishing: WebP conversion, target-size compression, image SEO checking and SEO file renaming.",
+        "featureList": "WebP conversion, bulk image compression, compress to exact KB, image SEO checker, SEO file renaming, image resizing."
       }
     </script>
   </head>

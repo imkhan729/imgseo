@@ -10,42 +10,42 @@ const faqs = [
   {
     category: "About IMGSEO",
     q: "Is IMGSEO completely free?",
-    a: "Yes — 100% free, forever. No account, no credit card, no hidden limits. IMGSEO is a public tool built to help local businesses compete on Google without paying for expensive SEO software.",
+    a: "Yes, the tools are free with no account and no daily cap. Very large batches depend on your device memory, since processing happens locally.",
   },
   {
     category: "About IMGSEO",
     q: "What image formats does IMGSEO support?",
-    a: "You can upload JPG, PNG, WebP, GIF, BMP, TIFF, AVIF, and HEIC. Output formats are WebP (recommended), JPEG, or PNG. GPS EXIF embedding always outputs JPEG since that's the only format with native GPS EXIF support.",
+    a: "JPG, PNG and WebP work in every modern browser. Other formats your browser can decode may also open, but support varies — HEIC in particular only works where the browser supports it. Output formats are WebP, JPEG or PNG.",
   },
   {
     category: "Image SEO",
     q: "How does image SEO improve Google ranking?",
-    a: "Google reads image file names, ALT text, and page content to understand what an image depicts. When these contain your target keyword and location, Google ranks your page higher for local searches. Fast-loading images (WebP) also improve Core Web Vitals — a direct ranking factor.",
+    a: "Descriptive filenames, honest alt text and relevant page context help Google understand an image. Smaller, right-sized files help page speed, which matters for user experience and Core Web Vitals. No single image tweak guarantees rankings.",
   },
   {
     category: "Image SEO",
-    q: "What is image SEO for local business?",
-    a: "Image SEO for local business is the practice of optimising images — file names, ALT text, size, format, and geo metadata — so they rank higher in Google Image Search and local results. Every image on your site is an opportunity to tell Google what service you offer and where.",
+    q: "What is image SEO?",
+    a: "Image SEO is preparing images for publishing: descriptive filenames, useful alt text, right dimensions, a modern format and a sensible file size, placed in relevant page content.",
   },
   {
     category: "Image SEO",
-    q: "What file format is best for local SEO?",
-    a: "WebP is Google's preferred format — up to 50% smaller than JPG with the same visual quality. Use JPG as a fallback for platforms that don't support WebP, such as Google Business Profile.",
+    q: "What image format is best for a website?",
+    a: "WebP is usually smaller than JPG or PNG at similar quality and is supported by all modern browsers. Use JPG where a platform requires it, such as Google Business Profile photos, and PNG when you need lossless transparency.",
   },
   {
     category: "Image SEO",
-    q: "How do I reduce image size without losing quality?",
-    a: "Use lossy compression at 70–85% quality and convert to WebP. IMGSEO processes images locally using the Canvas API — no upload required, zero privacy risk. A 2MB JPG typically becomes a 150–200KB WebP at the same perceived quality.",
+    q: "How do I reduce image size with minimal quality loss?",
+    a: "Resize to the dimensions you will display, then compress around 75–85% quality and preview the result. The right setting depends on the photo; the tool shows the measured output size before download.",
   },
   {
     category: "Google Business Profile",
     q: "Can I use this for Google Business Profile photos?",
-    a: "Yes — IMGSEO is specifically designed for GBP. Before uploading any photo, run it through IMGSEO to compress it, convert to JPEG, and apply an SEO-optimised file name. The file name is the strongest keyword signal for GBP images since Google doesn't display ALT text there.",
+    a: "Yes. Google Business Profile accepts JPG or PNG photos between 10KB and 5MB, at least 720×720px. Use our GBP photo size tool to resize, then compress if needed and give the file a descriptive name.",
   },
   {
     category: "Google Business Profile",
-    q: "What is geo tagging and how does it help local SEO?",
-    a: "Geo tagging adds GPS coordinates to your image EXIF metadata. Google reads this location data as a local relevance signal. IMGSEO's Geo Tag tool embeds real GPS coordinates directly into your image JPEG in the browser — no ExifTool or third-party tools required.",
+    q: "Does geotagging photos help Google rankings?",
+    a: "Google has said it does not use EXIF GPS data for Search ranking, so treat geotagging as record-keeping, not an SEO tactic. If you want location metadata in your files, our sister site FreeGeoTagger does it in the browser.",
   },
 ];
 
@@ -91,7 +91,7 @@ export function FAQ() {
           <p className="eyebrow mb-3">Got questions?</p>
           <h2 className="mb-4 text-3xl font-black tracking-tight md:text-4xl lg:text-5xl">Frequently Asked Questions</h2>
           <p className="mx-auto max-w-xl text-lg text-muted-foreground">
-            Everything you need to know about IMGSEO and image SEO for local business.
+            Everything you need to know about IMGSEO and image SEO.
           </p>
         </div>
 
@@ -104,7 +104,7 @@ export function FAQ() {
         <div className="mx-auto mt-14 max-w-xl overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600 via-violet-500 to-indigo-600 p-8 text-center text-white">
           <p className="mb-2 text-xs font-bold uppercase tracking-widest opacity-70">Ready to start?</p>
           <h3 className="mb-2 text-2xl font-extrabold">Optimize your images for free</h3>
-          <p className="mb-6 text-sm opacity-75">No account. No upload. 60 seconds.</p>
+          <p className="mb-6 text-sm opacity-75">No account. No upload.</p>
           <a
             href="#tool"
             className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-violet-700 shadow-lg transition-colors hover:bg-white/90"

@@ -1,16 +1,16 @@
 import { ArrowRight, Globe, Lock, Sparkles, Zap, ShieldCheck, Cpu } from "lucide-react";
 
 const metrics = [
-  { value: "100%", label: "Free Forever", sub: "No account required" },
-  { value: "0", label: "Server Uploads", sub: "100% private in browser" },
+  { value: "Free", label: "No Account", sub: "No signup required" },
+  { value: "0", label: "Server Uploads", sub: "Processed in your browser" },
   { value: "10+", label: "Supported Formats", sub: "WebP, JPG, PNG, AVIF, SVG" },
   { value: "⚡ Instant", label: "Client-Side Speed", sub: "Zero cloud queue delay" },
 ];
 
 const trustPills = [
   { icon: ShieldCheck, label: "Zero Server Uploads" },
-  { icon: Zap, label: "No File Limits" },
-  { icon: Globe, label: "Runs 100% In Browser" },
+  { icon: Zap, label: "No Daily Caps" },
+  { icon: Globe, label: "Runs In Your Browser" },
   { icon: Lock, label: "Client-Side Privacy" },
 ];
 
@@ -31,18 +31,18 @@ export function Hero() {
         {/* Eyebrow Pill */}
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300 shadow-sm backdrop-blur-md">
           <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-          <span>100% Free · No Login · Zero Server Uploads</span>
+          <span>Free · No Login · No Server Uploads</span>
         </div>
 
         {/* Hero Title with Balanced Gradient Typography */}
         <h1 className="mx-auto mb-6 max-w-5xl text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl text-foreground text-balance">
-          Optimize Images for <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent dark:from-blue-400 dark:via-indigo-300 dark:to-violet-400">Local SEO & Speed</span>
+          Prepare Images for <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent dark:from-blue-400 dark:via-indigo-300 dark:to-violet-400">Websites & Speed</span>
         </h1>
 
         {/* Hero Subtitle */}
         <p className="mx-auto mb-10 max-w-3xl text-base sm:text-lg md:text-xl leading-relaxed text-muted-foreground font-medium">
-          Batch compress, convert to next-gen WebP, embed EXIF GPS coordinates, and generate SEO file names directly in your browser.{" "}
-          <strong className="font-bold text-foreground">Your original photos never leave your device.</strong>
+          Batch convert to WebP, compress to an exact KB size, check filenames and generate SEO file names directly in your browser.{" "}
+          <strong className="font-bold text-foreground">Your image files are not uploaded.</strong>
         </p>
 
         {/* Primary & Secondary Call to Actions */}
