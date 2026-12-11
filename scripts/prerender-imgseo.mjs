@@ -2315,7 +2315,7 @@ function toolBody({ h1, answer, how, sections, faqs, current }) {
 }
 const stdFaqs = (tool) => [
   { q: `Is the ${tool} free?`, a: "Yes. There is no account and no daily cap. Very large batches depend on your device memory because processing happens locally." },
-  { q: "Are my images uploaded to a server?", a: "No. The tool runs in your browser and downloads are created on your device. We use Google Analytics only with your consent to count tool use; filenames and image contents are not sent." },
+  { q: "Are my images uploaded to a server?", a: "No. The tool runs in your browser and downloads are created on your device. We use Google Analytics to count tool use; filenames and image contents are not sent." },
   { q: "Will this guarantee better Google rankings?", a: "No tool can guarantee rankings. Lighter, right-sized, well-described images help page speed and help search engines understand your content." },
 ];
 
@@ -2512,10 +2512,10 @@ definePage("/contact", {
 });
 definePage("/privacy", {
   title: "Privacy Policy | IMGSEO",
-  description: "IMGSEO privacy policy: images are processed in your browser and not uploaded; Google Analytics runs only with your consent.",
+  description: "IMGSEO privacy policy: images are processed in your browser and not uploaded; Google Analytics counts visits and anonymous tool use.",
   h1: "Privacy Policy",
-  answer: "Last updated December 11, 2026. Image tools run in your browser and files are not uploaded to our servers. Google Analytics 4 (G-P1P0LY627X) counts visits and anonymous tool use, with analytics storage denied by default until you accept the consent banner.",
-  how: ["Use the tools without an account.", "Accept or reject analytics on the banner.", "Clear site data to change your choice."],
+  answer: "Last updated December 11, 2026. Image tools run in your browser and files are not uploaded to our servers. Google Analytics 4 (G-P1P0LY627X) counts visits and anonymous tool use and sets cookies for measurement; filenames and image contents are not sent to Google Analytics.",
+  how: ["Use the tools without an account.", "Block or delete cookies in your browser settings if you prefer not to be measured.", "Email us with privacy questions."],
   sections: [
     ["Optional map", "The homepage optimizer's optional location step loads OpenStreetMap tiles and sends a place search you type to Nominatim. No other tool sends input anywhere."],
     ["Contact", "Privacy questions: contact@freegeotagger.com with IMGSEO in the subject."],
@@ -2528,7 +2528,7 @@ definePage("/terms", {
   h1: "Terms of Service",
   answer: "Last updated December 11, 2026. The tools are free and provided as-is. You are responsible for your files and your right to publish results; we do not guarantee file sizes, visual results or search rankings.",
   how: ["Use the tools for lawful image work.", "Check downloads before publishing.", "Contact us with questions."],
-  sections: [["Third parties", "Google Analytics with consent, and OpenStreetMap/Nominatim only if you open the optional map, have their own terms."]],
+  sections: [["Third parties", "Google Analytics, and OpenStreetMap/Nominatim only if you open the optional map, have their own terms."]],
   faqs: stdFaqs("terms"), schemaType: "WebPage",
 });
 if (pages["/blog"]) {

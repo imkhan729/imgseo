@@ -21,7 +21,7 @@
 - [Best Image Size for a Website (2026 Guide)](https://imageseo.cc/image-size-for-website): Recommended image dimensions and file sizes for heroes, blog posts, products, thumbnails and social sharing — plus free tools to resize and compress.
 - [JPG to WebP Converter — Bulk, No Upload](https://imageseo.cc/jpg-to-webp): Convert JPG photos to WebP in bulk in your browser with quality control and ZIP download. Free JPG to WebP converter for faster website images.
 - [PNG to WebP Converter — Keep Transparency](https://imageseo.cc/png-to-webp): Convert PNG to WebP in your browser and keep transparency, with bulk conversion and ZIP download. Free PNG to WebP converter, no uploads.
-- [Privacy Policy](https://imageseo.cc/privacy): IMGSEO privacy policy: images are processed in your browser and not uploaded; Google Analytics runs only with your consent.
+- [Privacy Policy](https://imageseo.cc/privacy): IMGSEO privacy policy: images are processed in your browser and not uploaded; Google Analytics counts visits and anonymous tool use.
 - [SEO Image File Name Generator — Bulk Rename](https://imageseo.cc/seo-image-renamer): Bulk rename images with descriptive, lowercase, hyphenated SEO filenames in your browser. Free pattern-based renamer with ZIP download, no uploads.
 - [Terms of Service](https://imageseo.cc/terms): IMGSEO terms of service for the free browser-based image converter, compressor, checker and renamer tools.
 - [WebP to JPG Converter — Free, No Upload](https://imageseo.cc/webp-to-jpg): Convert WebP images to JPG in your browser, in bulk, with ZIP download. Free WebP to JPG converter for software that cannot open WebP — no uploads.

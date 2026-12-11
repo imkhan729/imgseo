@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { toolPageConfigs } from "@/lib/tool-pages";
-import { ConsentBanner } from "@/components/consent-banner";
 import { spanishToolConfigs } from "@/lib/spanish-tool-pages";
 import {
   portugueseToolConfigs,
@@ -204,7 +203,6 @@ function App() {
           <Router />
         </WouterRouter>
         <Toaster />
-        <ConsentBanner />
       </TooltipProvider>
     </QueryClientProvider>
   );
