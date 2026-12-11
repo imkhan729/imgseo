@@ -2315,7 +2315,7 @@ function toolBody({ h1, answer, how, sections, faqs, current }) {
 }
 const stdFaqs = (tool) => [
   { q: `Is the ${tool} free?`, a: "Yes. There is no account and no daily cap. Very large batches depend on your device memory because processing happens locally." },
-  { q: "Are my images uploaded to a server?", a: "No. The tool runs in your browser and downloads are created on your device. We use Google Analytics to count tool use; filenames and image contents are not sent." },
+  { q: "Are my images uploaded to a server?", a: "No. The tool runs in your browser and downloads are created on your device. We use Google Analytics to count tool use; filenames and image contents are not sent to Google Analytics." },
   { q: "Will this guarantee better Google rankings?", a: "No tool can guarantee rankings. Lighter, right-sized, well-described images help page speed and help search engines understand your content." },
 ];
 
