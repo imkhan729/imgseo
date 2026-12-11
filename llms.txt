@@ -1,0 +1,47 @@
+# IMGSEO
+
+> Free browser-based image tools for web publishing: WebP conversion, target-size compression, image SEO checking, SEO file renaming and resizing. Images are processed on the user's device and are not uploaded.
+
+## Tools
+- [Free WebP Converter & Image Compressor](https://imageseo.cc/): Convert images to WebP, compress to an exact KB size, check filenames and rename files for SEO — free in your browser, with no uploads and no signup.
+- [About IMGSEO — Free Browser Image Tools](https://imageseo.cc/about): IMGSEO is a free suite of browser-based image tools — WebP converter, compressor, checker and renamer — operated alongside FreeGeoTagger and GeoMapSuite.
+- [Compress Image to 100KB Online Free](https://imageseo.cc/compress-image-to-100kb): Compress JPG, PNG and WebP images to 100KB or below in your browser. Free batch compression with no uploads and measured results for forms and portals.
+- [Compress Image to 200KB Online Free](https://imageseo.cc/compress-image-to-200kb): Compress JPG, PNG and WebP images to 200KB or below in your browser. Free batch compression with no uploads and measured results for forms and portals.
+- [Compress Image to 20KB Online Free](https://imageseo.cc/compress-image-to-20kb): Compress JPG, PNG and WebP images to 20KB or below in your browser. Free batch compression with no uploads and measured results for forms and portals.
+- [Compress Image to 50KB Online Free](https://imageseo.cc/compress-image-to-50kb): Compress JPG, PNG and WebP images to 50KB or below in your browser. Free batch compression with no uploads and measured results for forms and portals.
+- [Compress Image to Exact KB Online Free](https://imageseo.cc/compress-image-to-kb): Compress JPG, PNG and WebP images to an exact target size — 20KB, 50KB, 100KB or 200KB — in your browser. Free, no uploads, measured results.
+- [Compress JPG Online — Smaller JPEG Files](https://imageseo.cc/compress-jpg): Compress JPG and JPEG photos in your browser with quality control and measured results. Free JPG compressor for websites, forms and email.
+- [Contact IMGSEO](https://imageseo.cc/contact): Contact IMGSEO for corrections, tool suggestions and privacy questions. IMGSEO is operated alongside FreeGeoTagger by Jamshid Khan.
+- [Image Compressor — Compress JPG, PNG & WebP](https://imageseo.cc/free-online-image-compressor): Compress JPG, PNG and WebP images in your browser with a quality slider, measured results and ZIP download. Free image compressor, no uploads.
+- [WebP Converter — JPG & PNG to WebP Free](https://imageseo.cc/free-webp-converter): Convert JPG and PNG images to WebP in bulk in your browser, with quality control and ZIP download. Free WebP converter, no uploads, no signup.
+- [Google Business Profile Photo Size & Requirements](https://imageseo.cc/google-business-profile-photo-size): Google Business Profile photo requirements: JPG or PNG, 10KB–5MB, at least 720×720px. Resize and prepare GBP photos free in your browser.
+- [Free Image Resizer Online — JPG, PNG, WebP](https://imageseo.cc/image-resizer): Resize images to exact pixel dimensions in your browser. Free bulk image resizer with aspect-ratio lock and JPG, WebP or PNG output — no uploads.
+- [Image SEO Checklist — Alt Text, Names & Size](https://imageseo.cc/image-seo): A practical image SEO checklist: descriptive filenames, honest alt text, right dimensions, WebP format, compression and a pre-publish check.
+- [Free Image SEO Checker — Filename, Size & Format](https://imageseo.cc/image-seo-checker): Check image filenames, file size, dimensions and format for SEO in your browser. Free, no upload, no signup — with clear fixes for every issue found.
+- [Best Image Size for a Website (2026 Guide)](https://imageseo.cc/image-size-for-website): Recommended image dimensions and file sizes for heroes, blog posts, products, thumbnails and social sharing — plus free tools to resize and compress.
+- [JPG to WebP Converter — Bulk, No Upload](https://imageseo.cc/jpg-to-webp): Convert JPG photos to WebP in bulk in your browser with quality control and ZIP download. Free JPG to WebP converter for faster website images.
+- [PNG to WebP Converter — Keep Transparency](https://imageseo.cc/png-to-webp): Convert PNG to WebP in your browser and keep transparency, with bulk conversion and ZIP download. Free PNG to WebP converter, no uploads.
+- [Privacy Policy](https://imageseo.cc/privacy): IMGSEO privacy policy: images are processed in your browser and not uploaded; Google Analytics runs only with your consent.
+- [SEO Image File Name Generator — Bulk Rename](https://imageseo.cc/seo-image-renamer): Bulk rename images with descriptive, lowercase, hyphenated SEO filenames in your browser. Free pattern-based renamer with ZIP download, no uploads.
+- [Terms of Service](https://imageseo.cc/terms): IMGSEO terms of service for the free browser-based image converter, compressor, checker and renamer tools.
+- [WebP to JPG Converter — Free, No Upload](https://imageseo.cc/webp-to-jpg): Convert WebP images to JPG in your browser, in bulk, with ZIP download. Free WebP to JPG converter for software that cannot open WebP — no uploads.
+- [WebP to PNG Converter — Keep Transparency](https://imageseo.cc/webp-to-png): Convert WebP to PNG in your browser and keep transparency. Free bulk WebP to PNG converter with ZIP download for editing and design workflows.
+
+## Guides
+- [Writing Image ALT Text for SEO and Accessibility](https://imageseo.cc/blog/alt-text-local-seo-formula): Learn how to write descriptive image alt text for accessibility and image search context, without keyword stuffing.
+- [Does WebP Help SEO? What It Can and Cannot Do](https://imageseo.cc/blog/does-webp-help-seo): WebP is not a Google ranking factor. Smaller image files can help page speed and Largest Contentful Paint, which is where the real benefit lies.
+- [E-Commerce Product Image SEO Guide](https://imageseo.cc/blog/ecommerce-product-image-seo-guide): Practical product image guidance for Shopify, WooCommerce, and other stores: dimensions, formats, filenames, alt text, and structured data.
+- [EXIF GPS Metadata and Local SEO: A Guide](https://imageseo.cc/blog/exif-metadata-local-pack-rankings-study): What Google says about EXIF GPS metadata and local SEO, what geotagging can and cannot do, and the privacy risks of location data in photos.
+- [Fix LCP Core Web Vitals with WebP Image Compression](https://imageseo.cc/blog/fix-largest-contentful-paint-lcp-image-optimization): Learn how image sizing, compression, WebP conversion, and preloading can help Largest Contentful Paint (LCP), and what else to check.
+- [Free Geo Tagger Tool: Fast Geo Tag Images for Local SEO](https://imageseo.cc/blog/free-geo-tagger-fast-location-seo): Learn how to embed GPS EXIF coordinates into photos, what geotagging is useful for, and why Google does not use EXIF GPS as a local ranking factor.
+- [Images and Generative AI Search: Practical Basics](https://imageseo.cc/blog/generative-ai-image-search-optimization): Practical basics for making images understandable to people and to AI search systems such as ChatGPT Search, Gemini, and Perplexity, with no citation guarantees.
+- [Google Business Profile Photos: Size Guide](https://imageseo.cc/blog/google-business-profile-photo-optimization): Choose clear Google Business Profile photos in sensible sizes and formats, and learn what photo metadata can and cannot do for local visibility.
+- [Image File Naming for Local SEO: A Practical Guide](https://imageseo.cc/blog/image-file-names-local-seo): Learn how descriptive image file names help Google understand your photos, plus a simple naming pattern for local businesses.
+- [5-Minute Image SEO Checklist for Local Business](https://imageseo.cc/blog/image-seo-checklist-local-business): A practical pre-upload checklist covering file naming, sizing, WebP conversion, compression, and alt text.
+- [Target KB Sizes for Passport and Portal Photos: A Guide](https://imageseo.cc/blog/target-kb-image-compression-passport-visas-forms): Why portals set limits such as 20KB, 50KB, or 100KB, how to choose a target size, and what else to check before submitting a photo.
+- [WebP vs JPG: File Size, Quality and LCP](https://imageseo.cc/blog/webp-vs-jpg-local-seo): Compare WebP and JPG for websites: file size, quality, transparency, and browser support, and how smaller images can help Largest Contentful Paint (LCP).
+
+## Notes
+- WebP is not a ranking factor by itself; smaller files can help page speed.
+- Google does not use EXIF GPS data for Search ranking. Photo geotagging lives on our sister site https://freegeotagger.com/.
+- Privacy: https://imageseo.cc/privacy

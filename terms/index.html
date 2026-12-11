@@ -6,44 +6,51 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (window.localStorage.getItem('imgseo-consent-v1') === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch (e) {}
       gtag('js', new Date());
       gtag('config', 'G-P1P0LY627X');
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Terms of Use | Free Browser Image Utilities | IMGSEO</title>
-    <meta name="description" content="Review the official terms of use for IMGSEO's free browser-based image conversion, compression, and metadata optimization tools." />
-    <meta name="keywords" content="free geo tag, free geotagger, fast geo tag, fast geotagger, image seo, webp converter, online image compressor, add gps to photo, local seo images" />
+    <title>Terms of Service | IMGSEO</title>
+    <meta name="description" content="IMGSEO terms of service for the free browser-based image converter, compressor, checker and renamer tools." />
     <link rel="canonical" href="https://imageseo.cc/terms" />
     <link rel="alternate" hreflang="en" href="https://imageseo.cc/terms" />
-    <link rel="alternate" hreflang="es" href="https://imageseo.cc/es/terms" />
-    <link rel="alternate" hreflang="pt" href="https://imageseo.cc/pt/terms" />
-    <link rel="alternate" hreflang="ar" href="https://imageseo.cc/ar/terms" />
-    <link rel="alternate" hreflang="id" href="https://imageseo.cc/id/terms" />
-    <link rel="alternate" hreflang="hi" href="https://imageseo.cc/hi/terms" />
     <link rel="alternate" hreflang="x-default" href="https://imageseo.cc/terms" />
+    
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="IMGSEO" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://imageseo.cc/terms" />
-    <meta property="og:title" content="Terms of Use | Free Browser Image Utilities | IMGSEO" />
-    <meta property="og:description" content="Review the official terms of use for IMGSEO's free browser-based image conversion, compression, and metadata optimization tools." />
+    <meta property="og:title" content="Terms of Service | IMGSEO" />
+    <meta property="og:description" content="IMGSEO terms of service for the free browser-based image converter, compressor, checker and renamer tools." />
     <meta property="og:image" content="https://imageseo.cc/opengraph.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Terms of Use | Free Browser Image Utilities | IMGSEO" />
+    <meta property="og:image:alt" content="Terms of Service | IMGSEO" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://imageseo.cc/terms" />
-    <meta name="twitter:title" content="Terms of Use | Free Browser Image Utilities | IMGSEO" />
-    <meta name="twitter:description" content="Review the official terms of use for IMGSEO's free browser-based image conversion, compression, and metadata optimization tools." />
+    <meta name="twitter:title" content="Terms of Service | IMGSEO" />
+    <meta name="twitter:description" content="IMGSEO terms of service for the free browser-based image converter, compressor, checker and renamer tools." />
     <meta name="twitter:image" content="https://imageseo.cc/opengraph.jpg" />
-    <meta name="twitter:image:alt" content="Terms of Use | Free Browser Image Utilities | IMGSEO" />
+    <meta name="twitter:image:alt" content="Terms of Service | IMGSEO" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="module" crossorigin src="/assets/index-Du5MzRl5.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CdRcIG5T.css">
+    <script type="module" crossorigin src="/assets/index-DxHAKyh3.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BmkmD_zQ.css">
       <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,7 +65,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Terms of Use",
+      "name": "Terms of Service",
       "item": "https://imageseo.cc/terms"
     }
   ]
@@ -68,16 +75,50 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Terms of Use | Free Browser Image Utilities | IMGSEO",
+  "name": "Terms of Service | IMGSEO",
   "url": "https://imageseo.cc/terms",
-  "description": "Review the official terms of use for IMGSEO's free browser-based image conversion, compression, and metadata optimization tools."
+  "description": "IMGSEO terms of service for the free browser-based image converter, compressor, checker and renamer tools."
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the terms free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is no account and no daily cap. Very large batches depend on your device memory because processing happens locally."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my images uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The tool runs in your browser and downloads are created on your device. We use Google Analytics only with your consent to count tool use; filenames and image contents are not sent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will this guarantee better Google rankings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No tool can guarantee rankings. Lighter, right-sized, well-described images help page speed and help search engines understand your content."
+      }
+    }
+  ]
 }
 </script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <main><h1>Terms of Use</h1><p>Review the terms of use for IMGSEO browser-based utilities. All tools are provided free of charge for personal and commercial website optimization.</p></main>
-    </noscript>
+    <div id="root"><header style="border-bottom:1px solid #e2e8f0;padding:14px 20px;font-family:system-ui,sans-serif"><a href="/" style="font-weight:800;color:#0f172a;text-decoration:none">IMGSEO</a> <nav style="display:inline-block;margin-left:16px"><a href="/free-webp-converter" style="margin-right:12px;color:#6d28d9">WebP Converter</a><a href="/free-online-image-compressor" style="margin-right:12px;color:#6d28d9">Compressor</a><a href="/image-seo-checker" style="margin-right:12px;color:#6d28d9">Checker</a><a href="/seo-image-renamer" style="margin-right:12px;color:#6d28d9">Renamer</a><a href="/blog" style="margin-right:12px;color:#6d28d9">Blog</a><a href="/about" style="margin-right:12px;color:#6d28d9">About</a></nav></header><div style="max-width:960px;margin:0 auto;padding:24px 20px;font-family:system-ui,sans-serif;line-height:1.65;color:#1e293b"><main><h1>Terms of Service</h1><p>Last updated December 11, 2026. The tools are free and provided as-is. You are responsible for your files and your right to publish results; we do not guarantee file sizes, visual results or search rankings.</p>
+  <section><h2>How it works</h2><ol><li>Use the tools for lawful image work.</li><li>Check downloads before publishing.</li><li>Contact us with questions.</li></ol>
+  <p>Processing runs in your browser with the Canvas API. Image files are not uploaded to our servers, there is no account, and downloads are created on your device. Large batches depend on your device memory, so work in smaller groups if your browser slows down.</p></section>
+  <section><h2>Third parties</h2><p>Google Analytics with consent, and OpenStreetMap/Nominatim only if you open the optional map, have their own terms.</p></section>
+  <section><h2>Frequently Asked Questions</h2><dl><dt><strong>Is the terms free?</strong></dt><dd>Yes. There is no account and no daily cap. Very large batches depend on your device memory because processing happens locally.</dd><dt><strong>Are my images uploaded to a server?</strong></dt><dd>No. The tool runs in your browser and downloads are created on your device. We use Google Analytics only with your consent to count tool use; filenames and image contents are not sent.</dd><dt><strong>Will this guarantee better Google rankings?</strong></dt><dd>No tool can guarantee rankings. Lighter, right-sized, well-described images help page speed and help search engines understand your content.</dd></dl></section>
+  <section><h2>Next step</h2><ul><li><a href="/image-seo-checker">Image SEO Checker</a></li><li><a href="/free-webp-converter">WebP Converter</a></li><li><a href="/free-online-image-compressor">Image Compressor</a></li><li><a href="/compress-image-to-100kb">Compress to 100KB</a></li><li><a href="/seo-image-renamer">SEO Image Renamer</a></li><li><a href="/image-resizer">Image Resizer</a></li><li><a href="/image-seo">Image SEO Checklist</a></li></ul></section></main></div><footer style="border-top:1px solid #e2e8f0;padding:20px;font-family:system-ui,sans-serif;font-size:14px;color:#475569"><p>IMGSEO — free browser image tools. Images are processed on your device and not uploaded.</p><p><a href="/about" style="margin-right:12px;color:#6d28d9">About</a><a href="/contact" style="margin-right:12px;color:#6d28d9">Contact</a><a href="/privacy" style="margin-right:12px;color:#6d28d9">Privacy Policy</a><a href="/terms" style="margin-right:12px;color:#6d28d9">Terms of Service</a><a href="/blog" style="margin-right:12px;color:#6d28d9">Blog</a><a href="/image-seo" style="margin-right:12px;color:#6d28d9">Image SEO Checklist</a></p></footer></div>
   </body>
 </html>

@@ -6,44 +6,51 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (window.localStorage.getItem('imgseo-consent-v1') === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch (e) {}
       gtag('js', new Date());
       gtag('config', 'G-P1P0LY627X');
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PNG to WebP Converter | Free Online Tool | IMGSEO</title>
-    <meta name="description" content="Convert PNG images to WebP online in your browser. Keep transparency where supported and download locally processed files." />
-    <meta name="keywords" content="free geo tag, free geotagger, fast geo tag, fast geotagger, image seo, webp converter, online image compressor, add gps to photo, local seo images" />
+    <title>PNG to WebP Converter — Keep Transparency | IMGSEO</title>
+    <meta name="description" content="Convert PNG to WebP in your browser and keep transparency, with bulk conversion and ZIP download. Free PNG to WebP converter, no uploads." />
     <link rel="canonical" href="https://imageseo.cc/png-to-webp" />
     <link rel="alternate" hreflang="en" href="https://imageseo.cc/png-to-webp" />
-    <link rel="alternate" hreflang="es" href="https://imageseo.cc/es/png-to-webp" />
-    <link rel="alternate" hreflang="pt" href="https://imageseo.cc/pt/png-to-webp" />
-    <link rel="alternate" hreflang="ar" href="https://imageseo.cc/ar/png-to-webp" />
-    <link rel="alternate" hreflang="id" href="https://imageseo.cc/id/png-to-webp" />
-    <link rel="alternate" hreflang="hi" href="https://imageseo.cc/hi/png-to-webp" />
     <link rel="alternate" hreflang="x-default" href="https://imageseo.cc/png-to-webp" />
+    
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="IMGSEO" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://imageseo.cc/png-to-webp" />
-    <meta property="og:title" content="PNG to WebP Converter | Free Online Tool | IMGSEO" />
-    <meta property="og:description" content="Convert PNG images to WebP online in your browser. Keep transparency where supported and download locally processed files." />
+    <meta property="og:title" content="PNG to WebP Converter — Keep Transparency | IMGSEO" />
+    <meta property="og:description" content="Convert PNG to WebP in your browser and keep transparency, with bulk conversion and ZIP download. Free PNG to WebP converter, no uploads." />
     <meta property="og:image" content="https://imageseo.cc/opengraph.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="PNG to WebP Converter | Free Online Tool | IMGSEO" />
+    <meta property="og:image:alt" content="PNG to WebP Converter — Keep Transparency | IMGSEO" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://imageseo.cc/png-to-webp" />
-    <meta name="twitter:title" content="PNG to WebP Converter | Free Online Tool | IMGSEO" />
-    <meta name="twitter:description" content="Convert PNG images to WebP online in your browser. Keep transparency where supported and download locally processed files." />
+    <meta name="twitter:title" content="PNG to WebP Converter — Keep Transparency | IMGSEO" />
+    <meta name="twitter:description" content="Convert PNG to WebP in your browser and keep transparency, with bulk conversion and ZIP download. Free PNG to WebP converter, no uploads." />
     <meta name="twitter:image" content="https://imageseo.cc/opengraph.jpg" />
-    <meta name="twitter:image:alt" content="PNG to WebP Converter | Free Online Tool | IMGSEO" />
+    <meta name="twitter:image:alt" content="PNG to WebP Converter — Keep Transparency | IMGSEO" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="module" crossorigin src="/assets/index-Du5MzRl5.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CdRcIG5T.css">
+    <script type="module" crossorigin src="/assets/index-DxHAKyh3.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BmkmD_zQ.css">
       <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,7 +65,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "PNG to WebP Converter",
+      "name": "PNG to WebP Converter — Keep Transparency",
       "item": "https://imageseo.cc/png-to-webp"
     }
   ]
@@ -68,9 +75,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "PNG to WebP Converter | Free Online Tool | IMGSEO",
+  "name": "PNG to WebP Converter — Keep Transparency | IMGSEO",
   "url": "https://imageseo.cc/png-to-webp",
-  "description": "Convert PNG images to WebP online in your browser. Keep transparency where supported and download locally processed files.",
+  "description": "Convert PNG to WebP in your browser and keep transparency, with bulk conversion and ZIP download. Free PNG to WebP converter, no uploads.",
   "applicationCategory": "UtilitiesApplication, SEOApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires HTML5 Canvas and JavaScript",
@@ -88,42 +95,26 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does WebP support transparent backgrounds like PNG?",
+      "name": "Is the PNG to WebP converter free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. WebP includes full alpha channel transparency support while producing files up to 70% smaller than PNG-24."
+        "text": "Yes. There is no account and no daily cap. Very large batches depend on your device memory because processing happens locally."
       }
     },
     {
       "@type": "Question",
-      "name": "When should I convert PNG to WebP?",
+      "name": "Are my images uploaded to a server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For website logos, UI icons, screenshots, product cutouts with transparent backgrounds, and digital illustrations."
+        "text": "No. The tool runs in your browser and downloads are created on your device. We use Google Analytics only with your consent to count tool use; filenames and image contents are not sent."
       }
     },
     {
       "@type": "Question",
-      "name": "Will transparent PNGs become opaque during conversion?",
+      "name": "Will this guarantee better Google rankings?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Our converter retains 24-bit transparent alpha channels cleanly in WebP format."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much smaller is a WebP compared to PNG-24?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Typically 60% to 80% smaller, providing huge speed improvements on mobile."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is batch PNG conversion supported?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, you can drop multiple PNG files and batch export them into WebP."
+        "text": "No tool can guarantee rankings. Lighter, right-sized, well-described images help page speed and help search engines understand your content."
       }
     }
   ]
@@ -131,37 +122,11 @@
 </script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      
-      <main>
-        <h1>PNG to WebP Converter</h1>
-        <p>Convert PNG graphics, screenshots, and logos to WebP while preserving full alpha channel transparency.</p>
-        <section>
-          <h2>How to Convert PNG to WebP</h2>
-          <ol>
-            <li>Select PNG files with or without transparent backgrounds.</li>
-            <li>Configure quality settings (lossless or high-quality lossy).</li>
-            <li>Download ultra-lightweight WebP files with full transparency intact.</li>
-          </ol>
-        </section>
-        <section class="faqs">
-          <h2>Frequently Asked Questions</h2>
-          <dl>
-            <dt><strong>Does WebP support transparent backgrounds like PNG?</strong></dt>
-            <dd>Yes. WebP includes full alpha channel transparency support while producing files up to 70% smaller than PNG-24.</dd>
-            <dt><strong>When should I convert PNG to WebP?</strong></dt>
-            <dd>For website logos, UI icons, screenshots, product cutouts with transparent backgrounds, and digital illustrations.</dd>
-            <dt><strong>Will transparent PNGs become opaque during conversion?</strong></dt>
-            <dd>No. Our converter retains 24-bit transparent alpha channels cleanly in WebP format.</dd>
-            <dt><strong>How much smaller is a WebP compared to PNG-24?</strong></dt>
-            <dd>Typically 60% to 80% smaller, providing huge speed improvements on mobile.</dd>
-            <dt><strong>Is batch PNG conversion supported?</strong></dt>
-            <dd>Yes, you can drop multiple PNG files and batch export them into WebP.</dd>
-          </dl>
-        </section>
-      </main>
-    
-    </noscript>
+    <div id="root"><header style="border-bottom:1px solid #e2e8f0;padding:14px 20px;font-family:system-ui,sans-serif"><a href="/" style="font-weight:800;color:#0f172a;text-decoration:none">IMGSEO</a> <nav style="display:inline-block;margin-left:16px"><a href="/free-webp-converter" style="margin-right:12px;color:#6d28d9">WebP Converter</a><a href="/free-online-image-compressor" style="margin-right:12px;color:#6d28d9">Compressor</a><a href="/image-seo-checker" style="margin-right:12px;color:#6d28d9">Checker</a><a href="/seo-image-renamer" style="margin-right:12px;color:#6d28d9">Renamer</a><a href="/blog" style="margin-right:12px;color:#6d28d9">Blog</a><a href="/about" style="margin-right:12px;color:#6d28d9">About</a></nav></header><div style="max-width:960px;margin:0 auto;padding:24px 20px;font-family:system-ui,sans-serif;line-height:1.65;color:#1e293b"><main><h1>PNG to WebP Converter</h1><p>Convert PNG images to WebP while keeping alpha transparency. This is especially useful for logos, icons and screenshots that are far heavier as PNG than they need to be on a web page.</p>
+  <section><h2>How it works</h2><ol><li>Drop PNG images.</li><li>Choose quality; use higher settings for sharp graphics and text.</li><li>Download WebP files or a ZIP.</li></ol>
+  <p>Processing runs in your browser with the Canvas API. Image files are not uploaded to our servers, there is no account, and downloads are created on your device. Large batches depend on your device memory, so work in smaller groups if your browser slows down.</p></section>
+  <section><h2>Screenshots and text</h2><p>Lossy compression can soften small text. For screenshots, compare the preview at 100% zoom and raise quality or keep PNG if edges look fuzzy. Photos tolerate lower quality than diagrams.</p></section>
+  <section><h2>Frequently Asked Questions</h2><dl><dt><strong>Is the PNG to WebP converter free?</strong></dt><dd>Yes. There is no account and no daily cap. Very large batches depend on your device memory because processing happens locally.</dd><dt><strong>Are my images uploaded to a server?</strong></dt><dd>No. The tool runs in your browser and downloads are created on your device. We use Google Analytics only with your consent to count tool use; filenames and image contents are not sent.</dd><dt><strong>Will this guarantee better Google rankings?</strong></dt><dd>No tool can guarantee rankings. Lighter, right-sized, well-described images help page speed and help search engines understand your content.</dd></dl></section>
+  <section><h2>Next step</h2><ul><li><a href="/image-seo-checker">Image SEO Checker</a></li><li><a href="/free-webp-converter">WebP Converter</a></li><li><a href="/free-online-image-compressor">Image Compressor</a></li><li><a href="/compress-image-to-100kb">Compress to 100KB</a></li><li><a href="/seo-image-renamer">SEO Image Renamer</a></li><li><a href="/image-resizer">Image Resizer</a></li><li><a href="/image-seo">Image SEO Checklist</a></li></ul></section></main></div><footer style="border-top:1px solid #e2e8f0;padding:20px;font-family:system-ui,sans-serif;font-size:14px;color:#475569"><p>IMGSEO — free browser image tools. Images are processed on your device and not uploaded.</p><p><a href="/about" style="margin-right:12px;color:#6d28d9">About</a><a href="/contact" style="margin-right:12px;color:#6d28d9">Contact</a><a href="/privacy" style="margin-right:12px;color:#6d28d9">Privacy Policy</a><a href="/terms" style="margin-right:12px;color:#6d28d9">Terms of Service</a><a href="/blog" style="margin-right:12px;color:#6d28d9">Blog</a><a href="/image-seo" style="margin-right:12px;color:#6d28d9">Image SEO Checklist</a></p></footer></div>
   </body>
 </html>

@@ -1,5 +1,20 @@
+# IMGSEO — AI search crawlers are welcome; tools run in the browser.
 User-agent: *
 Allow: /
-Disallow: /*?*
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://imageseo.cc/sitemap.xml
